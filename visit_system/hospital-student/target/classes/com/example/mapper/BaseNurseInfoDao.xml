@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BaseNurseInfoDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.BaseNurseInfo">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="age" property="age" />
+        <result column="sex" property="sex" />
+        <result column="create_user_id" property="createUserId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_user_id" property="updateUserId" />
+        <result column="update_time" property="updateTime" />
+        <result column="version" property="version" />
+        <result column="remark4" property="remark4" />
+        <result column="remark5" property="remark5" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, hospital_id, hospital_name, age, sex, phone_number, status, create_user_id, create_time, update_user_id, update_time, version, remark1, remark2, remark3, remark4, remark5
+    </sql>
+
+    <select id="findByUserId" resultType="com.example.pojo.BaseNurseInfo">
+        select * from base_nurse_info where user_id=#{userId}
+    </select>
+
+    <select id="findByDepartmentId" resultType="com.example.pojo.BaseNurseInfo">
+        select * from base_nurse_info where department_id=#{departmentId}
+    </select>
+
+    <select id="findByDepartmentIds" resultType="com.example.pojo.BaseNurseInfo">
+        select * from base_nurse_info
+        where department_id in
+        <foreach collection='ids' item='id' open='(' separator=',' close=')'>
+              #{id}
+        </foreach>
+    </select>
+
+    <select id="findAllName" resultType="com.example.dto.baseNurseDto.NurseDropdownDto">
+        select bni.id,bni.nurse_name as name, bni.user_id
+        from base_nurse_info bni
+        inner join base_user_info bui on bni.user_id=bui.id
+        where bui.status=1 AND bni.position='NurseDirector'
+    </select>
+
+    <select id="findByIdAll" resultType="com.example.dto.baseNurseDto.BaseInfoDto">
+        select bni.id, bni.user_id, bui.user_name as name, bui.phone_number, bni.position, bni.department_id, bni.introduce
+        from base_nurse_info bni
+        inner join base_user_info bui on bni.user_id=bui.id
+        where bui.status=1 and bni.id=#{id}
+    </select>
+
+    <select id="queryByPage" resultType="com.example.dto.baseAdminDto.NurseListDto">
+        select a.id as nurse_id, a.user_id, b.user_name, a.nurse_name, a.age, a.sex, a.department_id, c.name as department_name, a.position, a.introduce, b.hospital_id, d.name as hospital_name, b.phone_number, b.status, e.file_url as head_url, f.`desc` as position_label
+        from base_nurse_info a
+        inner join base_user_info b on a.user_id=b.id
+        left join medical_department c on a.department_id=c.id
+        left join medical_authorized_hospital d on d.id=b.hospital_id
+        left join image_resource e on (b.id=e.source_id and e.image_type=#{tpye})
+        left join data_dictionary f on f.code=a.position
+        <where>
+            f.type_code='009'
+            <if test='entity.name!=null and entity.name!=""'>
+                and (a.nurse_name like CONCAT('%', #{ entity.name }, '%') or b.user_name like CONCAT('%', #{ entity.name }, '%'))
+            </if>
+            <if test='entity.departmentName!=null and entity.departmentName!=""'>
+                and c.name like CONCAT('%', #{entity.departmentName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="queryByAll" resultType="com.example.dto.baseAdminDto.NurseListDto">
+        select a.id as nurse_id, a.user_id, b.user_name, a.nurse_name, a.age, a.sex, a.department_id, c.name as department_name, a.position, a.introduce, b.hospital_id, d.name as hospital_name, b.phone_number, b.status, e.file_url as head_url, f.`desc` as position_label
+        from base_nurse_info a
+        inner join base_user_info b on a.user_id=b.id
+        left join medical_department c on a.department_id=c.id
+        left join medical_authorized_hospital d on d.id=b.hospital_id
+        left join image_resource e on (b.id=e.source_id and e.image_type=#{tpye})
+        left join data_dictionary f on f.code=a.position
+        <where>
+            f.type_code='009'
+            <if test='entity.name!=null and entity.name!=""'>
+                and (a.nurse_name like CONCAT('%', #{ entity.name }, '%') or b.user_name like CONCAT('%', #{ entity.name }, '%'))
+            </if>
+            <if test='entity.departmentName!=null and entity.departmentName!=""'>
+                and c.name like CONCAT('%', #{entity.departmentName}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

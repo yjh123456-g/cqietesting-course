@@ -1,0 +1,42 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: ostomy
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://172.17.0.15:3306/stoma-dev?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false
+    username: root
+    password: caishan2001
+  web:
+    resources:
+      static-locations: file:${web.upload-path},classpath:/META-INF/resources/,classpath:/resources/,classpath:/static/,classpath:/public/
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  redis:
+    port:  6379
+    password: 123456
+    database: 0
+    host: 8.130.43.189
+
+web:
+  imgLocationUrl: D:/images
+  imgHandlerUrl: /usr/local/src/javademo
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+hostAddress: 8.130.43.189
+weiXin:
+  appId: wxfd6f5b6cff960e94
+  secret: bb355621d74b381b2b938087970d41d2
+
+qiniuAK: hiiYKekvF-M7bA5Px7O4Qqe-mpzhT_7aHdNbEjRh
+qiniuSk: bg0jjPHru0XkocandQCMoDbjTmbuHHK_cQzmyAc3
+qiniubucketname: ostomy
+
+
+
+

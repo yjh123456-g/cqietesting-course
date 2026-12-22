@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ImageResourceDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.ImageResource">
+        <id column="id" property="id"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="create_time" property="createTime"/>
+        <result column="image_type" property="imageType"/>
+        <result column="source_id" property="sourceId"/>
+        <result column="file_id" property="fileId"/>
+        <result column="file_url" property="fileUrl"/>
+    </resultMap>
+
+
+    <insert id="addImages">
+        insert into image_resource (file_url,source_id,file_id,image_type) values
+        <foreach collection="imageUploadList" item="list" separator=",">
+            (#{list.fileUrl},#{sourceId},#{list.fileId},#{imageType})
+        </foreach>
+    </insert>
+
+</mapper>

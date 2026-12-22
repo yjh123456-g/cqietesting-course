@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.FiveSheetsDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.FiveSheets">
+        <id column="id" property="id"/>
+        <result column="template_id" property="templateId"/>
+        <result column="nurse_id" property="nurseId"/>
+        <result column="release_order" property="releaseOrder"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , template_id, nurse_id, release_order
+    </sql>
+
+    <select id="findGroupDtoByNurseId" resultType="com.example.dto.fiveSheetDto.FiveSheetGroupDto">
+        select fs.template_id   as templateId,
+               fs.release_order as week,
+               rt.title         as templateName,
+               ni.user_name as nurseName, fs.id
+        from five_sheets fs
+                 left join record_template rt on fs.template_id = rt.id
+                 left join base_user_info ni on ni.id = fs.nurse_id
+        <where>
+            <if test="nurseId!=null">
+                AND fs.nurse_id = #{nurseId}
+            </if>
+        </where>
+
+        order by fs.release_order
+    </select>
+</mapper>

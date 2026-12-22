@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: ostomy
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://${DB_ADDR:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:stoma}?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&useAffectedRows=true&allowPublicKeyRetrieval=true
+#    url: jdbc:mysql://${DB_ADDR:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:stomadb}?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&useAffectedRows=true
+    username: ${DB_USER:root}
+    password: ${DB_PWD:123456}
+  web:
+    resources:
+      static-locations: file:${web.upload-path},classpath:/META-INF/resources/,classpath:/resources/,classpath:/static/,classpath:/public/
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  redis:
+    port: 6379
+    password: ${REDIS_PWD:stoma123@}
+    database: 0
+    host: ${REDIS_ADDR:172.17.0.15}
+#    host: 127.0.0.1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: true
+web:
+  imgLocationUrl: D:/images
+  imgHandlerUrl: /usr/local/src/javademo
+  upload-path: upload
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+hostAddress: 42.192.2.69
+weiXin:
+  appId: wx9020707cdbe699c4
+  secret: 28c73df365c22d8d16d3015c2c69aee8
+
+files:
+  upload:
+    path: /usr/local/upload
+
+qiniuAK: hiiYKekvF-M7bA5Px7O4Qqe-mpzhT_7aHdNbEjRh
+qiniuSk: bg0jjPHru0XkocandQCMoDbjTmbuHHK_cQzmyAc3
+qiniubucketname: ostomy
+
+
+
+
+
+

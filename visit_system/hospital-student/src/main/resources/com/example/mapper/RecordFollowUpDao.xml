@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RecordFollowUpDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.RecordFollowUp">
+        <id column="id" property="id"/>
+        <result column="nurse_id" property="nurseId"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user_id" property="updateUserId"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="version" property="version"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , follow_up_type, nurse_id, nurse_name, patient_id, patient_name, content, create_time, update_user_id, update_time, version
+    </sql>
+
+    <select id="queryBasicRecordByPage" resultType="com.example.dto.recordFollowUpDto.BasicRecordDto">
+        select rfu.id as id,
+        rfu.status as recordStatus,
+        rfu.release_time as beginTime,
+        rt.title as templateName,
+        bui.user_name as patientName,
+        b.user_name as nurseName
+        from record_follow_up rfu
+        left join record_template rt on rfu.template_id = rt.id
+        left join base_user_info bui on bui.id=rfu.patient_id
+        left join base_user_info b on b.id=rfu.nurse_id
+        <where>
+            <if test="nurseId!=null">
+                and rfu.nurse_id=#{nurseId}
+            </if>
+            <if test="dto.status!=null and dto.status!=''">
+                and rfu.status=#{dto.status}
+            </if>
+            <if test="dto.nurseName!=null and dto.nurseName!=''">
+                and b.user_name like concat('%',#{dto.nurseName},'%')
+            </if>
+            <if test="dto.patientName!=null and dto.patientName!=''">
+                and bui.user_name like concat('%',#{dto.patientName},'%')
+            </if>
+        </where>
+        order by rfu.create_time desc
+    </select>
+
+    <!--    <select id="findPatientByRecordStatus" resultType="com.example.dto.recordFollowUpDto.PatientRecordDto">-->
+    <!--        SELECT-->
+    <!--        bui.id AS id,-->
+    <!--        (-->
+    <!--        SELECT-->
+    <!--        DATEDIFF(rf.release_time, #{dto.nowDate} ) AS eff-->
+    <!--        FROM-->
+    <!--        record_follow_up rf-->
+    <!--        WHERE-->
+    <!--        rf.patient_id = rfu.patient_id-->
+    <!--        AND rf.`status` = '002001'-->
+    <!--        HAVING eff >= 0-->
+    <!--        ORDER BY-->
+    <!--        eff-->
+    <!--        limit 1-->
+    <!--        ) AS effectiveTime,-->
+    <!--        bui.user_name AS NAME,-->
+    <!--        bui.phone_number AS phone,-->
+    <!--        bui.create_time AS createTime ,-->
+    <!--        ir.file_url as headUrl,-->
+    <!--        mi.operation_type as type-->
+    <!--        FROM-->
+    <!--        record_follow_up rfu-->
+    <!--        LEFT JOIN base_user_info bui ON rfu.patient_id = bui.id-->
+    <!--        left join medical_information mi on mi.patient_id=rfu.patient_id-->
+    <!--        LEFT JOIN image_resource ir ON rfu.patient_id = ir.source_id-->
+    <!--        AND ir.image_type = '009001'-->
+    <!--        WHERE-->
+    <!--        rfu.nurse_id = #{dto.nurseId}-->
+    <!--        <if test="dto.status !=null and dto.status!=''">-->
+    <!--            and rfu.`status`=#{dto.status}-->
+    <!--        </if>-->
+    <!--        GROUP BY id ORDER BY effectiveTime-->
+    <!--    </select>-->
+
+    <select id="findPatientByRecordStatus" resultType="com.example.dto.recordFollowUpDto.PatientRecordDto">
+        select id, deadline as deadlineTime, release_time as nextTime,  from record_follow_up
+        <!--
+        SELECT bui.id AS id,
+        (SELECT DATEDIFF(
+        rf.deadline, (SELECT NOW())) AS eff
+        FROM record_follow_up rf
+        WHERE rf.patient_id = rfu.patient_id
+        AND rf.`status` = '002001'
+        AND rf.release_time &lt;=(SELECT NOW())
+        HAVING eff >= 0
+        ORDER BY eff
+        LIMIT 1 ) AS deadlineTime,
+        (
+        SELECT
+        DATEDIFF(
+        rf.release_time,(
+        SELECT
+        NOW())) AS eff
+        FROM
+        record_follow_up rf
+        WHERE
+        rf.patient_id = rfu.patient_id
+        AND rf.`status` = '002001'
+        AND rf.deadline >=(
+        SELECT
+        NOW())
+        HAVING
+        eff >= 0
+        ORDER BY
+        eff
+        LIMIT 1
+        ) AS nextTime,
+        ( SELECT COUNT(*) FROM record_follow_up rf WHERE rf.patient_id = rfu.patient_id and rf.`status` = '002002' ) AS
+        invalid,
+        bui.user_name AS NAME,
+        bui.phone_number AS phone,
+        bui.create_time AS createTime,
+        ir.file_url AS headUrl,
+        mi.operation_type AS type
+        FROM
+        base_user_info bui
+        LEFT JOIN record_follow_up rfu
+        ON rfu.patient_id = bui.id
+        LEFT JOIN medical_information mi ON mi.patient_id = rfu.patient_id
+        LEFT JOIN image_resource ir ON rfu.patient_id = ir.source_id
+        AND ir.image_type = '009001'
+        WHERE
+        rfu.nurse_id = #{dto.nurseId}
+        <if test="dto.target=='pending'">
+            and rfu.status='002001'
+        </if>
+        GROUP BY
+        id
+        ORDER BY
+        <if test="dto.target=='pending'">
+            deadlineTime
+        </if>
+        <if test="dto.target=='all'">
+            invalid desc, deadlineTime, nextTime
+        </if>
+        -->
+    </select>
+
+    <select id="queryFollowUpByPatientId" resultType="com.example.dto.recordFollowUpDto.QueryFollowUpResultDto">
+        select rfu.id           as id,
+               rfu.release_time as beginDate,
+               rfu.status       as status,
+               rfu.create_time  as createDate,
+               rt.title         as title
+        from record_follow_up rfu
+                 left join record_template rt on rfu.template_id = rt.id
+        where rfu.patient_id = #{dto.patientId}
+        order by beginDate
+    </select>
+
+    <select id="queryRecord" resultType="com.example.dto.recordFollowUpDto.RecordFollowUpDto">
+        select rfu.id           as id,
+               rfu.status       as recordStatus,
+               rfu.release_time as beginTime,
+               rfu.deadline     as deadline,
+               rt.title         as templateName,
+               rt.desc          as templateDesc,
+               rt.type          as templateType,
+               bui.user_name    as patientName,
+               b.user_name      as nurseName
+        from record_follow_up rfu
+                 left join record_template rt on rfu.template_id = rt.id
+                 left join base_user_info bui on bui.id = rfu.patient_id
+                 left join base_user_info b on b.id = rfu.nurse_id
+        where rfu.id = #{recordId}
+    </select>
+
+    <select id="findRecordByNowDateAndStatus" resultType="com.example.pojo.RecordFollowUp">
+        select *
+        from record_follow_up
+        where `status` = #{status}
+          and deadline &lt;= #{nowDate}
+    </select>
+</mapper>

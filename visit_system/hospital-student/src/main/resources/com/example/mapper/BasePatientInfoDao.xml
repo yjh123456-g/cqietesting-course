@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BasePatientInfoDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.BasePatientInfo">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="sex" property="sex"/>
+        <result column="age" property="age"/>
+        <result column="address" property="address"/>
+        <result column="residency" property="residency"/>
+        <result column="education_type" property="educationType"/>
+        <result column="create_user_id" property="createUserId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="last_update_id" property="lastUpdateId"/>
+        <result column="last_update_time" property="lastUpdateTime"/>
+        <result column="province_code" property="provinceCode"/>
+        <result column="city_code" property="cityCode"/>
+        <result column="district_code" property="districtCode"/>
+        <result column="version" property="version"/>
+        <result column="remark1" property="remark1"/>
+        <result column="remark3" property="remark3"/>
+        <result column="remark2" property="remark2"/>
+        <result column="remark4" property="remark4"/>
+        <result column="remark5" property="remark5"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , user_id,province_code,city_code,district_code, hospital_id, sex, ethnic_group, age, address, self_care_level, residency, education_type, create_user_id, create_time, last_update_id, last_update_time, version, remark1, remark3, remark2, remark4, remark5
+    </sql>
+
+    <select id="queryByNurseBoosId" resultType="com.example.dto.baseNurseDto.QueryPatientListDto">
+        select
+        patient.user_id as userId,
+        patient.id as id,
+        bui.user_name as username,
+        bui.phone_number as phoneNumber,
+        ig.file_url as headUrl
+        FROM base_user_info bui
+        inner join base_patient_info patient on bui.id=patient.user_id
+        left join image_resource ig on ig.source_id = patient.user_id and image_type = '009001'
+        where bui.hospital_id = #{hospitalId} and bui.id in
+            <foreach collection="ids" item="id" open="(" close=")" separator=",">
+                #{id}
+            </foreach>
+            <if test="dto.name!=null and dto.name!='' ">
+                and bui.name like CONCAT('%',dto.name,'%')
+            </if>
+    </select>
+
+    <select id="queryFollowUpPatient" resultType="com.example.dto.recordFollowUpDto.FollowUpPatientDto">
+        SELECT distinct bui.user_name     AS NAME,
+                        bui.create_time   AS createTime,
+                        bui.phone_number  AS phone,
+                        bpi.is_education  AS isEducation,
+                        ir.file_url       AS headUrl,
+                        mi.operation_type AS type
+        FROM base_user_info bui
+                 LEFT JOIN base_patient_info bpi ON bui.id = bpi.user_id
+                 LEFT JOIN medical_information mi ON mi.patient_id = bui.id
+                 LEFT JOIN image_resource ir ON bui.id = ir.source_id
+            AND ir.image_type = '009001'
+        WHERE bui.id = #{patientId}
+    </select>
+
+    <select id="queryPatientByPage" resultType="com.example.dto.recordFollowUpDto.FollowUpPatientDto">
+        SELECT bui.id as patientId,
+        bui.user_name AS NAME,
+        bui.create_time AS createTime,
+        bui.phone_number as phone,
+        ir.file_url as headUrl,
+        mi.operation_type AS type,
+        bpi.is_education as isEducation
+        FROM base_nurse_patient bnp
+        INNER JOIN base_patient_info bpi on bpi.user_id = bnp.patient_id
+        INNER JOIN base_user_info bui on bui.id = bpi.user_id
+        LEFT JOIN image_resource ir on ir.source_id=bui.id and ir.image_type='009001'
+        LEFT JOIN medical_information mi on mi.patient_id = bui.id
+        WHERE 1= 1
+        <if test="dto.nurseId!=null">
+            and bnp.nurse_id = #{dto.nurseId}
+        </if>
+        <if test="dto.name!=null and dto.name!=''">
+            and bui.user_name like concat('%','${dto.name}','%')
+        </if>
+        <if test="dto.date!=null">
+            and bui.create_time >= #{dto.date}
+        </if>
+    </select>
+
+    <select id="findByUserId" resultType="com.example.pojo.BasePatientInfo">
+        select * from base_patient_info where user_id=#{userId}
+    </select>
+
+    <select id="queryByPage" resultType="com.example.dto.basePatientDto.PatientListDto">
+        select a.id, b.openid, a.user_id, b.user_name, b.phone_number, b.hospital_id, c.`name` as hospital_name, a.age,
+        a.sex, a.ethnic_group, a.self_care_level, a.education_type, a.insurance_type, a.profession, a.annual_income,
+        a.marriage_status, a.caregiver, a.family_relationships, a.religious_status, a.address, a.residency, a.province_code,
+        a.city_code, a.district_code, a.is_education, d.file_url as head_url, bni.nurse_name
+        from base_patient_info a
+        inner join base_user_info b on a.user_id=b.id
+        left join medical_authorized_hospital c on c.id=b.hospital_id
+        left join image_resource d on (b.id=d.source_id and d.image_type=#{tpye})
+        left join base_nurse_patient bnp on bnp.patient_id=a.user_id
+        left join base_nurse_info bni on bni.user_id=bnp.nurse_id
+        <where>
+            <if test='entity.patientName!=null and entity.patientName!=""'>
+                and b.user_name like CONCAT('%', #{ entity.patientName }, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="queryByAll" resultType="com.example.dto.basePatientDto.PatientListDto">
+        select a.id, b.openid, a.user_id, b.user_name, b.phone_number, b.hospital_id, c.`name` as hospital_name, a.age, a.sex, a.ethnic_group, a.self_care_level, a.education_type, a.insurance_type, a.profession, a.annual_income, a.marriage_status, a.caregiver, a.family_relationships, a.religious_status, a.address, a.residency, a.province_code, a.city_code, a.district_code, a.is_education, d.file_url as head_url
+        from base_patient_info a
+        inner join base_user_info b on a.user_id=b.id
+        left join medical_authorized_hospital c on c.id=b.hospital_id
+        left join image_resource d on (b.id=d.source_id and d.image_type=#{tpye})
+        <where>
+            <if test='entity.patientName!=null and entity.patientName!=""'>
+                and b.user_name like CONCAT('%', #{ entity.patientName }, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

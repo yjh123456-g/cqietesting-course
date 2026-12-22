@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RecordTemplateRelevanceProblemDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.RecordTemplateRelevanceProblem">
+        <id column="id" property="id"/>
+        <result column="template_id" property="templateId"/>
+        <result column="problem_id" property="problemId"/>
+        <result column="nurse_id" property="nurseId"/>
+        <result column="seat" property="seat"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , template_id, problem_id, nurse_id, seat
+    </sql>
+
+    <insert id="batchInsert">
+        insert into record_template_relevance_problem (template_id, problem_id, nurse_id, seat, score)
+        values
+        <foreach collection="relevance" separator="," item="item">
+            (#{item.templateId},#{item.problemId},#{item.nurseId},#{item.seat},#{item.score})
+        </foreach>
+    </insert>
+</mapper>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BaseUserInfoDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.example.pojo.BaseUserInfo">
+        <id column="id" property="id"/>
+        <result column="openid" property="openid"/>
+        <result column="user_name" property="userName"/>
+        <result column="hospital_id" property="hospitalId"/>
+        <result column="phone_number" property="phoneNumber"/>
+        <result column="create_time" property="createTime"/>
+        <result column="create_user_id" property="createUserId"/>
+        <result column="last_update_user_id" property="lastUpdateUserId"/>
+        <result column="last_update_time" property="lastUpdateTime"/>
+        <result column="role" property="role"/>
+        <result column="status" property="status"/>
+        <result column="version" property="version"/>
+        <result column="remark1" property="remark1"/>
+        <result column="remark2" property="remark2"/>
+        <result column="remark3" property="remark3"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id
+        , openid, user_name, hospital_id, create_time, create_user_id, last_update_user_id, last_update_time, `role`, status, version, remark1, remark2, remark3
+    </sql>
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">
+    insert into base_user_info(id, openid, user_name, hospital_id, `role`, create_user_id, last_update_user_id)
+    values (null, #{dto.openid}, #{dto.userName}, #{dto.hospitalId}, #{dto.role}, #{dto.createUserId},
+            #{dto.lastUpdateUserId})
+</insert>
+
+    <select id="findUserPage" resultType="com.example.dto.baseUserDto.FindUserPageDto">
+        select
+        u.id as id,
+        u.user_name as userName,
+        h.name as hospitalName,
+        u.phone_number as phoneNumber,
+        u.create_time as createTime,
+        u.role as role,
+        u.status as status
+        from
+        base_user_info u,
+        medical_authorized_hospital h
+        <where>
+            <if test="dto.name!=null and dto.name!='' ">
+                u.name like CONCAT('%',#{dto.name},'%')
+            </if>
+            <if test="dto.phoneNumber!=null and dto.phoneNumber!='' ">
+                u.phone_number = CONCAT(#{dto.phoneNumber},'%')
+            </if>
+            <if test="dto.status!=null and dto.status!='' ">
+                u.status = #{dto.status}
+            </if>
+            <if test="dto.hospitalId!=null">
+                h.hospital_id = #{dto.hospitalId}
+            </if>
+        </where>
+    </select>
+
+    <select id="findUserCount" resultType="java.lang.Integer">
+        select
+        count(u.id)
+        from
+        base_user_info u,
+        medical_authorized_hospital h
+        <where>
+            <if test="dto.name!=null and dto.name!='' ">
+                u.name like CONCAT('%',#{dto.name},'%')
+            </if>
+            <if test="dto.phoneNumber!=null and dto.phoneNumber!='' ">
+                u.phone_number = CONCAT(#{dto.phoneNumber},'%')
+            </if>
+            <if test="dto.status!=null and dto.status!='' ">
+                u.status = #{dto.status}
+            </if>
+            <if test="dto.hospitalId!=null">
+                h.hospital_id = #{dto.hospitalId}
+            </if>
+        </where>
+    </select>
+    <select id="findPatientByPatientList" resultType="integer">
+        select count(id)
+        from base_user_info
+        where id in
+        <foreach collection="patientIds" item="patientId" separator="," open="(" close=")">
+            #{patientId}
+        </foreach>
+        and role="005000"
+    </select>
+
+
+    <select id="findNurseListByAdmin" resultType="com.example.dto.baseAdminDto.NurseListDto">
+        select
+        user.id as userId,
+        nurse.id as nurseId,
+        user.user_name as nurseName,
+        mah.name as hospitalName,
+        nurse.sex as sex,
+        md.name as department,
+        nurse.position as position,
+        user.status as status
+        from base_user_info user
+        left join medical_authorized_hospital mah on mah.id = user.hospital_id
+        left join base_nurse_info nurse on nurse.user_id = user.id
+        left join medical_department md on nurse.department_id = md.id
+        where
+            user.role = "005222"
+            <if test="dto.hospitalId!=null">
+               and user.id = #{dto.hospitalId}
+            </if>
+            <if test="dto.status!=null">
+               and user.status = #{dto.status}
+            </if>
+            <if test="dto.departId!=null">
+               and md.id = #{dto.departId}
+            </if>
+            <if test="dto.name!=null and dto.name !=''">
+               and user.user_name like CONCAT('%',#{dto.name},'%')
+            </if>
+        order by user.id desc
+    </select>
+
+    <select id="queryByPage" resultType="com.example.dto.baseUserDto.UserListDto">
+        select a.*, b.`name` as hospital_name, c.file_url as head_url
+        from base_user_info a
+        left join medical_authorized_hospital b on b.id=a.hospital_id
+        left join image_resource c on (a.id=c.source_id and c.image_type=#{type})
+        <where>
+            <if test='entity.userName!=null and entity.userName!=""'>
+                and a.user_name like CONCAT('%', #{ entity.userName }, '%')
+            </if>
+            <if test='entity.hospitalName!=null and entity.hospitalName!=""'>
+                and b.name like CONCAT('%', #{entity.hospitalName}, '%')
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+    <select id="queryByAll" resultType="com.example.dto.baseUserDto.UserListDto">
+        select a.*, b.`name` as hospital_name, c.file_url as head_url
+        from base_user_info a
+        left join medical_authorized_hospital b on b.id=a.hospital_id
+        left join image_resource c on (a.id=c.source_id and c.image_type=#{type})
+        <where>
+            <if test='entity.userName!=null and entity.userName!=""'>
+                and a.user_name like CONCAT('%', #{ entity.userName }, '%')
+            </if>
+            <if test='entity.hospitalName!=null and entity.hospitalName!=""'>
+                and b.name like CONCAT('%', #{entity.hospitalName}, '%')
+            </if>
+        </where>
+        order by a.id desc
+    </select>
+    <select id="queryDropdownList" resultType="com.example.dto.baseUserDto.UserDdlDto">
+        select a.id, a.openid, a.user_name, a.hospital_id, a.phone_number, b.`name` as hospital_name, c.file_url as head_url
+        from base_user_info a
+        left join medical_authorized_hospital b on b.id=a.hospital_id
+        left join image_resource c on (a.id=c.source_id and c.image_type=#{type})
+        <where>
+            a.`status`=1
+            <if test='code!=null and code!=""'>
+                and a.`role`=#{code}
+            </if>
+        </where>
+        order by a.phone_number
+    </select>
+
+</mapper>
