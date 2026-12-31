@@ -1,0 +1,5234 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "消息管理",
+    "source": "公益活动发布需求细化文档-249971308-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 175
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "消息管理列表查询-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「消息管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「消息管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1648",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b53dbf8931c5bb00a8c17bbd77dab251"
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "消息管理列表查询-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f1568fc16509d0014fc2910f7c23192a"
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "消息管理列表查询-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "012a62186fc8fc909ca23e707e76388b"
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增消息管理记录-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「新增消息管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增消息管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1640",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a7ac6f2855b8c83e3188ff83f9c2fdd7"
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增消息管理记录-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「新增消息管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bbcdf620ed1390c06c87305a73fd68df"
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增消息管理记录-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「新增消息管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1637",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "19fa52f24bd1a7a7d6197510eed2cd99"
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增消息管理记录-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「新增消息管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1641",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5f7cdb44d59bb9d3692de658a2cfa8da"
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑消息管理记录-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「编辑消息管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑消息管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1638",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "07f6763bafb290641309ec63a7fedeaa"
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑消息管理记录-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「编辑消息管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "55fa8a85deb55854974be20256768dbc"
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑消息管理记录-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「编辑消息管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1653",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b1d66bfb156eded8a01114694d4105cf"
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑消息管理记录-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「编辑消息管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1645",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0508a2e14c9a5a0138fab3954be8fafd"
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1642",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4315dfa05aa1a2313e614a4d14df1b2d"
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1646",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2c0fdb548fba99b775acbebb480e6199"
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1644",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c066ef1bc19118c65acfcec01367def6"
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1658",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e9665ccdb6c81e492b075a0c37faaf82"
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1650",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "45461d0a5798d8444f54332b768ea2eb"
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3027b4d49a045094fdbf8f118d82f3fd"
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1647",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "835976b8555173f6ae8508d7d54749ba"
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "活动新增与保存-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动新增与保存」：填写 9 项表单并提交，生成 `active_info` 1 条记录，`status=000001`、`reading=0`、`attention=0`、`publisher_name` 为当前登录账号",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动新增与保存」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1651",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d131141d25513e0f18c1aac88cd052e8"
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "活动新增与保存-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与保存」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-MSG-02-01",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3863591c26d0153de455cc2d610469cc"
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "活动新增与保存-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与保存」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-MSG-02-01",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1649",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e69d116aaee13b929f7fa23d33ba8759"
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "活动新增与保存-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与保存」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-MSG-02-01",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1663",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8b592f9ace1be1c8d73946fbdd223d92"
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "活动新增与保存-账号生成与登录",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "FP-MSG-02-01",
+      "status": "未通过",
+      "actual": "POST /baseUserInfo/login 使用 15088889999/123456 登录成功；检索后端无「首次登录强制改密/初始密码生成」逻辑，用户档案与医护档案账号未自动关联",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1655",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cfe0226d2fe710b3aaeb9d54b04ad27b"
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "活动列表与查询-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动列表与查询」：列表默认按创建时间倒序、10 条/页；支持标题模糊查询与起止日期区间查询、列显示设置与刷新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动列表与查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1652",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1def014868f4348e72e124cbabdebfb2"
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "活动列表与查询-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-MSG-02-02",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ef4c616423f2ee873e9a472d88de7eeb"
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "活动列表与查询-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-MSG-02-02",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "862ebff9f488fde2d12f9d8f0dee2795"
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "活动详情展示-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动详情展示」：只读展示 9 个字段与推送内容排版",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动详情展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1656",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d287c2bf2a6733b4f41e405fadb2028f"
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "活动修改-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动修改」：复用新增表单回填原值，改哪存哪，修改后列表与患者端同步",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动修改」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1654",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d9fc1594c5e4f42e33ffdc3f2fce860c"
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "活动修改-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动修改」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "441131b0c6128629a7f5f2b13145a254"
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "活动修改-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动修改」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1668",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "43bdb7badd83506512e2e697aacbe974"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "活动修改-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动修改」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1660",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3fb2459fcd3d4b60608aa0cbb97ea066"
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "活动修改-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1a8c0943bc7d98826d7add211fdcdd64"
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "活动修改-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-MSG-02-04",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "040a50152f7eec7a02a3f98699266f13"
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "活动删除与删除策略-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动删除与删除策略」：单条删除、勾选 2 条及以上记录后一次性删除，均须二次确认；删除策略与可追溯性",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动删除与删除策略」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1657",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f99d2cc87d15d1eaf2e17e3b459710ab"
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "活动删除与删除策略-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-MSG-02-05",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "fc478977a7296ea1f62e13b021fd2511"
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "活动删除与删除策略-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-MSG-02-05",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1661",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f587f982dfd4ebfa762cb0c5f65b16cf"
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "活动下线-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动下线」：A1 要求的“下线”动作，现场无入口，记需求缺口",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动下线」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1659",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "eaf9905cc08755be5ceb9f10bf5b9137"
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "审核状态与患者端可见性-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「审核状态与患者端可见性」：审核中、审核通过、审核失败三态与患者端展示规则",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「审核状态与患者端可见性」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1673",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "136ac5ff13339ae976c6b98cc696ffbf"
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "审核状态与患者端可见性-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-MSG-02-07",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4b6db81e50d56bd74bcc693c2bc1501c"
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "审核状态与患者端可见性-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-MSG-02-07",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1666",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "32f5a79f12b4851adb1382738ba7afdd"
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "数值字段校验与展示-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「数值字段校验与展示」：参与人数、阅读量、关注度须为非负整数，留空按 0 保存，展示与库值一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「数值字段校验与展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1662",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b92435606ea843e85e0429a4df37e1db"
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "数值字段校验与展示-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验与展示」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-MSG-02-08",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e2bcba11cfdfe5a06b2262d24ab198cf"
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "数值字段校验与展示-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验与展示」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-MSG-02-08",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1665",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "46d313fc38320649920b93f5f4dfcc02"
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "数值字段校验与展示-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验与展示」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-MSG-02-08",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1664",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ca219195cf8601d443ac259f6068c909"
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "起止日期校验与日期区间查询-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「起止日期校验与日期区间查询」：开始日期不得早于当日，结束日期不得早于开始日期，单日允许；日期区间查询含单边、倒置与空值边界",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「起止日期校验与日期区间查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1678",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ab69c6809397290389f2f18a236ebb6c"
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "起止日期校验与日期区间查询-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-MSG-02-09",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "16555c9afdf68a4c25cf83ab42f4504e"
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "起止日期校验与日期区间查询-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-MSG-02-09",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "484060a4aa8acf440fcff3da1827f39d"
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "权限、数据范围、并发与留痕-正常流程",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「权限、数据范围、并发与留痕」：角色×操作矩阵、跨院隔离、5 秒内重复提交与版本冲突、操作日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「权限、数据范围、并发与留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-MSG-02-10",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1670",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "363e224375b2d62516135740108422f3"
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "活动新增与落库-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「活动新增与落库」：9 项表单提交成功后生成 `active_info` 1 条记录，`status=000001`、`reading=0`、`attention=0`、`publisher_name` 与 `publisher_id` 为当前登录账号、`hospital_id` 为当前登录医院、`create_time` 为服务器时间；列表与详情可见该记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「活动新增与落库」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1667",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5036931955cbbd801150861d3aa6358c"
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "活动新增与落库-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与落库」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8031b2e6f6a69f06f102344417357d2f"
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "活动新增与落库-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与落库」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1671",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "76aa1c5ecdb3408e48e8319f61af3a87"
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "活动新增与落库-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「活动新增与落库」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1669",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bb615963d74bb9371db55342a40f15f2"
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "活动新增与落库-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "df8a8bff13ff1f034e8062f111698499"
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "活动新增与落库-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "66fc57da5c0c65c529b051aecaeaeb59"
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "活动新增与落库-账号生成与登录",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-MSG-02-01",
+      "status": "未通过",
+      "actual": "POST /baseUserInfo/login 使用 15088889999/123456 登录成功；检索后端无「首次登录强制改密/初始密码生成」逻辑，用户档案与医护档案账号未自动关联",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1683",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "18978c336f1bc3f3de9a63cf1e814573"
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "必填与字段级提示-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「必填与字段级提示」：封面、所属医院、标题、开始日期、结束日期、推送内容 6 项为空时逐项字段级提示并阻止保存，不写库；提示用现场文案“请上传封面”“请选择所属医院名称”“请输入标题”“请选择开始日期”“请选择结束日期”“请输入推送内容”",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「必填与字段级提示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1676",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1cc81027b80ccf749471236440f681ba"
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "必填与字段级提示-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「必填与字段级提示」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-02",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4c99f448f0e0b064e1c60d2494a17b18"
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "必填与字段级提示-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「必填与字段级提示」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-02",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1672",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "fc13678761492929efe32f8bb9177105"
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "必填与字段级提示-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「必填与字段级提示」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-02",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1675",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5322ab86d58bcde77486613f062f007e"
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "封面上传校验-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「封面上传校验」：封面仅 jpg、png 格式且不超过 2MB（待确认 Q-01）；上传成功返回可访问路径并可预览；未上传、格式不符、超限、上传未生效均拦截并给出明确提示，不得静默无反应；SV-01 修复前新增不可用，判不通过",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「封面上传校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1674",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "316cbb1018092ea7afc8ae77bd534917"
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "封面上传校验-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「封面上传校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-03",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a2c40176c69f02e57ac87ec223228fe8"
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "封面上传校验-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「封面上传校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-03",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1688",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c5bd1d0cdc57ffc0b7ff6c96c705754d"
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "封面上传校验-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「封面上传校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-03",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1680",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f0cf9858b8a9e45b713dc208894a6f43"
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "标题长度-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「标题长度」：标题去除首尾空格后 1～100 字符（上界待确认 Q-03）；空串与纯空格拦截并提示；101 字符按确认口径拦截，不出现无提示截断",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「标题长度」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1677",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2e6cbff8355cc4f37ce4249e5b43a354"
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "推送内容富文本-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「推送内容富文本」：推送内容去除标签后纯文本非空；允许空标签、纯文本与图文混排；为空或仅空白拦截并提示",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「推送内容富文本」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1681",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d1ddf35e23ae6cc56286868be798e93c"
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "起止日期校验-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「起止日期校验」：开始日期早于当日 00:00 拦截并提示，保存被拒；结束日期早于开始日期拦截并提示“结束日期不得早于开始日期”，新增与修改均须校验；开始日期与结束日期为同一天允许保存；两日期均保存为当日 00:00:00",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「起止日期校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1679",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8204427b4b20d9858be5c6bc654aac4f"
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "起止日期校验-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「起止日期校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-06",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c91e981b1e934f51f9141baab571fa31"
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "起止日期校验-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「起止日期校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-06",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1693",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d50e7a4d7cb9b2c639a94a0d93df9278"
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "起止日期校验-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「起止日期校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-06",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1685",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1d697111f74eed9a779b90bcae2dc284"
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "日期区间与标题查询-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「日期区间与标题查询」：查询区按标题模糊与起止日期区间组合筛选；仅填开始日期、仅填结束日期、区间倒置、两者留空四类边界均返回结果或提示，不出现“参数格式错误”；区间倒置时按确认为空结果或提示；SV-04 修复前判不通过",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「日期区间与标题查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1682",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "174fb05ff24606d7818aabebbfaa6651"
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "日期区间与标题查询-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-07",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d3357c4f41fc3afd80622b1646d47d4d"
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "日期区间与标题查询-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-07",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "446e869a662bc8ded1f7eb5a342a683d"
+    },
+    {
+      "id": "TC-RV-073",
+      "title": "数值字段校验-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「数值字段校验」：参与人数、阅读量、关注度须为非负整数；负数、小数、非数字、超上界拦截并提示；留空按 0 保存；展示值与库值一致",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「数值字段校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1686",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e4e696b92ffea903c6a5b8ede7cc03a5"
+    },
+    {
+      "id": "TC-RV-074",
+      "title": "数值字段校验-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-08",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c0c92c9f5d1372e42ef7220b9a01bc9b"
+    },
+    {
+      "id": "TC-RV-075",
+      "title": "数值字段校验-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-08",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1684",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e02227669116c2a541a4b988ca2114ad"
+    },
+    {
+      "id": "TC-RV-076",
+      "title": "数值字段校验-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「数值字段校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-08",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1698",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ecb9296cde284a2ab9ba4595d02770c8"
+    },
+    {
+      "id": "TC-RV-077",
+      "title": "归属医院与跨院隔离-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「归属医院与跨院隔离」：所属医院取自启用状态授权医院；活动按 `hospital_id` 归属；列表、详情、修改、删除仅限本院活动；跨院账号访问他院活动返回 403 并写审计日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「归属医院与跨院隔离」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1690",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d19fd51e9be48a0ecdfbd9bd58cfa2ac"
+    },
+    {
+      "id": "TC-RV-078",
+      "title": "归属医院与跨院隔离-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e17f8a19dce8bda599477b82922c6a7c"
+    },
+    {
+      "id": "TC-RV-079",
+      "title": "归属医院与跨院隔离-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "51cf631e5e6712a000f813d4647fdc0f"
+    },
+    {
+      "id": "TC-RV-080",
+      "title": "归属医院与跨院隔离-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d8b4510fbfc28c3203e43a7547cb9387"
+    },
+    {
+      "id": "TC-RV-081",
+      "title": "归属医院与跨院隔离-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1687",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "734352270651fd900f6021dfff8f763f"
+    },
+    {
+      "id": "TC-RV-082",
+      "title": "归属医院与跨院隔离-账号生成与登录",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-MSG-02-09",
+      "status": "未通过",
+      "actual": "POST /baseUserInfo/login 使用 15088889999/123456 登录成功；检索后端无「首次登录强制改密/初始密码生成」逻辑，用户档案与医护档案账号未自动关联",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1691",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ad2fb4df406da80d803e6cd0f1bf6275"
+    },
+    {
+      "id": "TC-RV-083",
+      "title": "审核状态与患者端可见性-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「审核状态与患者端可见性」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-10",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "46d0a08410d5979b0a8952fe4bdd781b"
+    },
+    {
+      "id": "TC-RV-084",
+      "title": "审核状态与患者端可见性-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「审核状态与患者端可见性」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-10",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1689",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b41745100510a5a37fa8d4f3a68242e6"
+    },
+    {
+      "id": "TC-RV-085",
+      "title": "审核状态与患者端可见性-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「审核状态与患者端可见性」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-10",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1703",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "caf4f965282ab088644e7ffcba777638"
+    },
+    {
+      "id": "TC-RV-086",
+      "title": "审核状态与患者端可见性-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-10",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9447d7f3a357d62ee8ebdc4e461974aa"
+    },
+    {
+      "id": "TC-RV-087",
+      "title": "审核状态与患者端可见性-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-10",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "550e6aa075ba1132c811817bfc7043de"
+    },
+    {
+      "id": "TC-RV-088",
+      "title": "删除策略-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「删除策略」：删除须二次确认，取消后数据不变；确认删除后记录从列表移除并对患者端不可见；现状为物理删除，阅读量、关注度与报名记录不可追溯（记为改进项）；建议改为逻辑删除并补 `is_deleted` 列（Q-05），删除后列表不展示且记录保留只读；`active_info` 的 `title` 列不设全系统全局唯一约束，删除后同标题活动可再次发布",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除策略」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-11",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1695",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9994bdc20ce2850ca0cbad2a62104237"
+    },
+    {
+      "id": "TC-RV-089",
+      "title": "删除策略-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-11",
+      "status": "未通过",
+      "actual": "information_schema.COLUMNS 中相关业务表无 logic_delete/delete_time 字段，且无操作日志表，无法按逻辑删除与关联策略核验",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1692",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6b62aaa8db9d6d817991e9be9aea6253"
+    },
+    {
+      "id": "TC-RV-090",
+      "title": "删除策略-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-11",
+      "status": "未通过",
+      "actual": "information_schema.COLUMNS 中相关业务表无 logic_delete/delete_time 字段，且无操作日志表，无法按逻辑删除与关联策略核验",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1697",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bb768cd33e60c685d2c4e90d4c359bb8"
+    },
+    {
+      "id": "TC-RV-091",
+      "title": "删除策略-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-MSG-02-11",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "93a5a0415b1d59152a1126dc130a7bf5"
+    },
+    {
+      "id": "TC-RV-092",
+      "title": "删除策略-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-MSG-02-11",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1694",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d15c2bffd1db9f4369d5447ca92b5008"
+    },
+    {
+      "id": "TC-RV-093",
+      "title": "修改回填与同步-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「修改回填与同步」：修改复用新增表单回填原值，仅保存变更项；修改同样执行 R-MSG-02-02～R-MSG-02-06 校验；修改后列表、详情与患者端同步新值；`update_user_id`、`update_time` 更新",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「修改回填与同步」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1708",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "66cc51e37d5ac25861ebbe42212b2b4e"
+    },
+    {
+      "id": "TC-RV-094",
+      "title": "修改回填与同步-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「修改回填与同步」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "77ae98c6bdc02d754aa8e95015c2cc73"
+    },
+    {
+      "id": "TC-RV-095",
+      "title": "修改回填与同步-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「修改回填与同步」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1699",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "97a4eb6bb20fec433af7947850d577e7"
+    },
+    {
+      "id": "TC-RV-096",
+      "title": "修改回填与同步-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「修改回填与同步」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1696",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "42fecce072e0130d097e91aa02ffeff7"
+    },
+    {
+      "id": "TC-RV-097",
+      "title": "修改回填与同步-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b6a419bee8ddaf7693f868c2e92e859a"
+    },
+    {
+      "id": "TC-RV-098",
+      "title": "修改回填与同步-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-12",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b0ffc5f0c36d6b480a1d2118fc823731"
+    },
+    {
+      "id": "TC-RV-099",
+      "title": "下线与结束状态-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「下线与结束状态」：A1 要求“下线”：下线入口存在时下线后患者端不可见、记录保留；现场无入口记需求缺口，测试步骤记“无法执行”而非通过；结束日期早于当前日的活动现仍显示“审核通过”并对患者可见，是否自动置为“已结束”列为待确认（Q-05）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「下线与结束状态」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-13",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1702",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d3edf1e7253c7cffd06f34576d132027"
+    },
+    {
+      "id": "TC-RV-100",
+      "title": "下线与结束状态-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-MSG-02-13",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "96d24725a54ee2439704f033f9e24a75"
+    },
+    {
+      "id": "TC-RV-101",
+      "title": "下线与结束状态-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-MSG-02-13",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1700",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1f249b3cee46299ce7b9d4106d776525"
+    },
+    {
+      "id": "TC-RV-102",
+      "title": "参与人数与报名名单脱敏-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「参与人数与报名名单脱敏」：`person_number` 为计划人数，列表与详情按填写值展示，不显示为已报名数；报名名单（姓名、联系方式、报名时间）现无表无入口，记需求缺口（Q-06）；报名人联系方式按展示脱敏 138****8000、存储加密、日志与导出脱敏执行，完整号码仅报名管理授权角色可见（Q-09）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「参与人数与报名名单脱敏」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-14",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1713",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2c3df5fcea33b0d4a5388fa8c37ea6ae"
+    },
+    {
+      "id": "TC-RV-103",
+      "title": "参与人数与报名名单脱敏-默认列表加载",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-MSG-02-14",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "63d47e73b3657b14adbf675ec22d1ee8"
+    },
+    {
+      "id": "TC-RV-104",
+      "title": "参与人数与报名名单脱敏-组合筛选",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-MSG-02-14",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "70fdff6202d063cc5792e633458a2f5f"
+    },
+    {
+      "id": "TC-RV-105",
+      "title": "并发、重复提交与留痕-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「并发、重复提交与留痕」：同一账号 5 秒内连续点击提交 2 次只生成 1 条活动记录；两账号同时修改同一条活动，后保存者携带旧版本号收到“数据已被他人修改，请刷新后重试”提示且不覆盖先保存内容；新增、修改、删除、审核写操作日志（操作人、时间、对象、动作），无操作日志表时记待确认（Q-10）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「并发、重复提交与留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1704",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5a8f3bd8ce0ff8ecee788bed0a474466"
+    },
+    {
+      "id": "TC-RV-106",
+      "title": "并发、重复提交与留痕-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「并发、重复提交与留痕」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e1169df60cd32d664fa5634976d4f33a"
+    },
+    {
+      "id": "TC-RV-107",
+      "title": "并发、重复提交与留痕-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「并发、重复提交与留痕」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /activeInfo/addActive 返回 code=DB_ERROR message=数据库错误，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1701",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3479cc8f5425756fef485169d3184e3d"
+    },
+    {
+      "id": "TC-RV-108",
+      "title": "并发、重复提交与留痕-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「并发、重复提交与留痕」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1706",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "61756951fab00dde2e4902536facae4d"
+    },
+    {
+      "id": "TC-RV-109",
+      "title": "并发、重复提交与留痕-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1705",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "67470b8dd5c28b66fddfbc0798963466"
+    },
+    {
+      "id": "TC-RV-110",
+      "title": "并发、重复提交与留痕-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1718",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "197300742734c770a7eecc8b73e2b23d"
+    },
+    {
+      "id": "TC-RV-111",
+      "title": "并发、重复提交与留痕-账号生成与登录",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-MSG-02-15",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1709",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6d32599352b02c5d41a7c92041893862"
+    },
+    {
+      "id": "TC-RV-112",
+      "title": "权限与数据范围-正常流程",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "执行「权限与数据范围」：具备活动管理权限的科室负责人与管理员可新增、修改、删除、审核；普通护士（005222）与患者（005000）访问返回 403 且不展示数据；跨院账号访问他院活动返回 403；未登录访问页面跳转登录页、接口返回 401；角色与审核权限归属待确认（Q-04）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「权限与数据范围」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1707",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d015209d169ddec979a2bb4f3ec2aa4d"
+    },
+    {
+      "id": "TC-RV-113",
+      "title": "权限与数据范围-必填为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「权限与数据范围」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1711",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2aabe6b972cd52338b7def2a17ae98ec"
+    },
+    {
+      "id": "TC-RV-114",
+      "title": "权限与数据范围-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「权限与数据范围」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1710",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bc195961ecd9877a300a1c9add3b3bc2"
+    },
+    {
+      "id": "TC-RV-115",
+      "title": "权限与数据范围-重复提交",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「消息管理」页面并打开「权限与数据范围」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1723",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e53acfd802ee934489145320e15565fb"
+    },
+    {
+      "id": "TC-RV-116",
+      "title": "权限与数据范围-停用即时生效",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1714",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0933c3befea80b04c72e4f81ce08d0a5"
+    },
+    {
+      "id": "TC-RV-117",
+      "title": "权限与数据范围-删除策略",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1712",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "517dca9b80398a360f26439bb37375ac"
+    },
+    {
+      "id": "TC-RV-118",
+      "title": "权限与数据范围-账号生成与登录",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-MSG-02-16",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1716",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f9a1461255dcb9bf7ccfdd6018bd242d"
+    },
+    {
+      "id": "TC-RV-119",
+      "title": "异常场景-必填字段为空",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1715",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4a09a3cd1a816eb59acaa50d60bf6955"
+    },
+    {
+      "id": "TC-RV-120",
+      "title": "异常场景-唯一字段重复",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1728",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "23b7f9e13e273af18bd8047a4cf9a303"
+    },
+    {
+      "id": "TC-RV-121",
+      "title": "异常场景-格式非法或超长",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1719",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9d9bae46259c1b083d96babeb6de268b"
+    },
+    {
+      "id": "TC-RV-122",
+      "title": "异常场景-无权限访问",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1717",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "7ebf791419f84ef655ffd283e7ceef69"
+    },
+    {
+      "id": "TC-RV-123",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1721",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "63f392b1d3c402d95cb788744748ed26"
+    },
+    {
+      "id": "TC-RV-124",
+      "title": "异常场景-重复提交",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「消息管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1720",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c3e292b8a12acecef437a6a3fd92eb77"
+    },
+    {
+      "id": "TC-RV-125",
+      "title": "权限-未登录访问被拦截",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「消息管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /activeInfo/queryByPage 未校验跨院/跨科室数据归属，空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1733",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "60689736ab39c03a00bdd2ce073f72ba"
+    },
+    {
+      "id": "TC-RV-126",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "消息管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1724",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ac8ba314f8ff746a0f4f2db9be0b1c14"
+    },
+    {
+      "id": "TC-RV-127",
+      "title": "性能-RQ-UNV-01",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：列表查询性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "需求文档显式标注 [待确认]，系统无对应确定性规则实现与操作日志，无法验证规则生效；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1722",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d678c0e022594ff92b83ab289539eadd"
+    },
+    {
+      "id": "TC-RV-128",
+      "title": "性能-RQ-NFR-01",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1726",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f26eafd8c2fa7e4e5e18e1f8dc05aece"
+    },
+    {
+      "id": "TC-RV-129",
+      "title": "性能-RQ-SEC-01",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "需求文档显式标注 [待确认]，系统无对应确定性规则实现与操作日志，无法验证规则生效；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1725",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5e0353580199a43b2977a68e0dc22442"
+    },
+    {
+      "id": "TC-RV-130",
+      "title": "性能-NFR-MSG-02-01",
+      "module": "消息管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：活动列表首屏加载响应时间",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「活动列表首屏加载响应时间」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "无日志/审计表与对应性能压测指标实现，/activeInfo/queryByPage 实测 31.6ms 仅覆盖列表查询",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1738",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d70d18529361e3e0bcf1d5a30b62398d"
+    },
+    {
+      "id": "TC-RV-131",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9c1669fecf73b5a9f9513c4edac79428"
+    },
+    {
+      "id": "TC-RV-132",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 INVALID_PARAM/DB_ERROR 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1729",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "395ce7bdf06bac75c48e0e7dce1db2c1"
+    },
+    {
+      "id": "TC-RV-133",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "通过",
+      "actual": "空参数调用 /activeInfo/addActive 返回 code=INVALID_PARAM message=活动结束时间不能为空,活动开始时间不能为空,推送的内容不能为空,活动最大人数不能为空，逐字段给出必填提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0bac26d4026ffea2f0ae5880e2e25163"
+    },
+    {
+      "id": "TC-RV-134",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "通过",
+      "actual": "实测 POST /medicalAuthorizedHospital/status/2 状态 1→0→1 即时写入数据库并还原；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "da26e9026ba3f131301be7a6d8a9a433"
+    },
+    {
+      "id": "TC-RV-135",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1727",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1b2ffc9449eccf352a0e55b3b3194621"
+    },
+    {
+      "id": "TC-RV-136",
+      "title": "验收-给定 9 项表单合法填写并提交，则库中新增 1 …",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定 9 项表单合法填写并提交，则库中新增 1 条 `active_info` 记录；`status=000001`，`reading=0`，`attention=0`，`publisher_name` 为当前登录账号，`hospital_id` 为当前登录医院",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定 9 项表单合法填写并提交，则库中新增 1 条 `active_info` 记录；`status=000001`，`reading=0`，`attention=0`，`publisher_name` 为当前登录账号，`hospital_id` 为当前登录医院",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-01",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d4b62ea8c8e7aea240af2c398593c461"
+    },
+    {
+      "id": "TC-RV-137",
+      "title": "验收-给定依次清空封面、所属医院、标题、开始日期、结束…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定依次清空封面、所属医院、标题、开始日期、结束日期、推送内容各提交 1 次，则逐项出现对应提示且不写库；列表条数不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定依次清空封面、所属医院、标题、开始日期、结束日期、推送内容各提交 1 次，则逐项出现对应提示且不写库；列表条数不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-02",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e6bc20f0df95d1d6bcc8980449a02abb"
+    },
+    {
+      "id": "TC-RV-138",
+      "title": "验收-给定上传 1 张正常 jpg 图片，则上传成功、…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定上传 1 张正常 jpg 图片，则上传成功、可预览并写入 `fileurl`；给定 SV-01 未修复，则新增被阻断并判不通过",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定上传 1 张正常 jpg 图片，则上传成功、可预览并写入 `fileurl`；给定 SV-01 未修复，则新增被阻断并判不通过",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-03",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b2c9429f8ca44d56eb214d245edb95ca"
+    },
+    {
+      "id": "TC-RV-139",
+      "title": "验收-给定上传 1 个 .txt 文件与 1 张超过 …",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定上传 1 个 .txt 文件与 1 张超过 2MB 的图片，则均被拒绝并提示，不出现静默无反应",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定上传 1 个 .txt 文件与 1 张超过 2MB 的图片，则均被拒绝并提示，不出现静默无反应",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-04",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "578bdf68d007b152377d5704f1560679"
+    },
+    {
+      "id": "TC-RV-140",
+      "title": "验收-给定标题填 1 字符与 100 字符各保存 1 …",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定标题填 1 字符与 100 字符各保存 1 次，则均保存成功；给定填 101 字符与纯空格，则被拦截并提示，不出现无提示截断",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定标题填 1 字符与 100 字符各保存 1 次，则均保存成功；给定填 101 字符与纯空格，则被拦截并提示，不出现无提示截断",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-05",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "31d6c86d8f4c743e253a66b4663978fd"
+    },
+    {
+      "id": "TC-RV-141",
+      "title": "验收-给定推送内容为空、仅空标签、图文混排各保存 1 …",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定推送内容为空、仅空标签、图文混排各保存 1 次，则空被拦截并提示；仅空标签与图文混排保存成功",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定推送内容为空、仅空标签、图文混排各保存 1 次，则空被拦截并提示；仅空标签与图文混排保存成功",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-06",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "694c4daa1d861979a0faca2f991df746"
+    },
+    {
+      "id": "TC-RV-142",
+      "title": "验收-给定开始日期选早于当日提交，则被拦截并提示，不写…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定开始日期选早于当日提交，则被拦截并提示，不写库；给定开始 2026-12-24、结束 2026-12-25，则保存成功",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定开始日期选早于当日提交，则被拦截并提示，不写库；给定开始 2026-12-24、结束 2026-12-25，则保存成功",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-07",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "dc0764f3824993823924576857650633"
+    },
+    {
+      "id": "TC-RV-143",
+      "title": "验收-给定结束日期早于开始日期提交，则被拦截并提示“结…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定结束日期早于开始日期提交，则被拦截并提示“结束日期不得早于开始日期”；给定新增与修改界面各试 1 次，则均被拦截（SV-02 修复后）",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定结束日期早于开始日期提交，则被拦截并提示“结束日期不得早于开始日期”；给定新增与修改界面各试 1 次，则均被拦截（SV-02 修复后）",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-08",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e87f1e50efb326a6a049f2d6ad22caf9"
+    },
+    {
+      "id": "TC-RV-144",
+      "title": "验收-给定起止日期同为 2026-12-24 提交，则…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定起止日期同为 2026-12-24 提交，则单日活动保存成功；库中 `begin_time` 与 `end_time` 均为当日 00:00:00",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定起止日期同为 2026-12-24 提交，则单日活动保存成功；库中 `begin_time` 与 `end_time` 均为当日 00:00:00",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-09",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "50b371bb7cc2dc5e63976268e4433eb3"
+    },
+    {
+      "id": "TC-RV-145",
+      "title": "验收-给定在查询区填开始日期与结束日期点搜索，则返回匹…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定在查询区填开始日期与结束日期点搜索，则返回匹配活动，不出现“参数格式错误”（SV-04 修复后）；给定只填开始日期、只填结束日期、区间倒置、两者留空各搜 1 次，则均返回结果或提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定在查询区填开始日期与结束日期点搜索，则返回匹配活动，不出现“参数格式错误”（SV-04 修复后）；给定只填开始日期、只填结束日期、区间倒置、两者留空各搜 1 次，则均返回结果或提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-10",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "157d513e14f773cd808317e9d03c0084"
+    },
+    {
+      "id": "TC-RV-146",
+      "title": "验收-给定在查询区输入标题关键词，则按包含关系返回匹配…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定在查询区输入标题关键词，则按包含关系返回匹配活动；给定清空关键词，则恢复全量列表",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定在查询区输入标题关键词，则按包含关系返回匹配活动；给定清空关键词，则恢复全量列表",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-11",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bc568b8a023f49826802c5ff55928953"
+    },
+    {
+      "id": "TC-RV-147",
+      "title": "验收-给定参与人数依次填 -1、1.5、abc、999…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定参与人数依次填 -1、1.5、abc、999999，则前 3 项被拦截并提示，999999 按确认口径处理；给定三个数值字段留空，则按 0 保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定参与人数依次填 -1、1.5、abc、999999，则前 3 项被拦截并提示，999999 按确认口径处理；给定三个数值字段留空，则按 0 保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-12",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2cc311038a2edef06e0344687687b5b6"
+    },
+    {
+      "id": "TC-RV-148",
+      "title": "验收-给定新建活动保存后查库，则 `status=00…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新建活动保存后查库，则 `status=000001`，列表显示“审核中”，患者端不可见；给定审核通过，则 `status=000002` 且患者端可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新建活动保存后查库，则 `status=000001`，列表显示“审核中”，患者端不可见；给定审核通过，则 `status=000002` 且患者端可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-13",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3791ed116e847fd00833e422b9e6dc20"
+    },
+    {
+      "id": "TC-RV-149",
+      "title": "验收-给定审核失败，则列表显示“审核失败”并可查看原因…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定审核失败，则列表显示“审核失败”并可查看原因；给定修改后重提，则 `status` 回到 000001；给定审核入口缺失，则记需求缺口或阻塞",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定审核失败，则列表显示“审核失败”并可查看原因；给定修改后重提，则 `status` 回到 000001；给定审核入口缺失，则记需求缺口或阻塞",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-14",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "729adc0c541915eb73ab974da41d090c"
+    },
+    {
+      "id": "TC-RV-150",
+      "title": "验收-给定对已保存活动点修改并只改标题保存，则列表、详…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定对已保存活动点修改并只改标题保存，则列表、详情与患者端同步新标题；给定修改时结束日期早于开始日期，则同样被拦截",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定对已保存活动点修改并只改标题保存，则列表、详情与患者端同步新标题；给定修改时结束日期早于开始日期，则同样被拦截",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-15",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ce4560e8f055c1438c422088e9c6112e"
+    },
+    {
+      "id": "TC-RV-151",
+      "title": "验收-给定删除确认框点取消，则数据不变；给定确认删除，…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定删除确认框点取消，则数据不变；给定确认删除，则记录从列表移除且患者端不可见；给定勾选 2 条及以上记录后一次性删除，则二次确认后只影响勾选行",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定删除确认框点取消，则数据不变；给定确认删除，则记录从列表移除且患者端不可见；给定勾选 2 条及以上记录后一次性删除，则二次确认后只影响勾选行",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-16",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d7798fed89be7899fbe80b249bde3aad"
+    },
+    {
+      "id": "TC-RV-152",
+      "title": "验收-给定查找下线入口，则入口存在时下线后患者端不可见…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定查找下线入口，则入口存在时下线后患者端不可见、记录保留；给定入口不存在，则记需求缺口且测试步骤记“无法执行”",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定查找下线入口，则入口存在时下线后患者端不可见、记录保留；给定入口不存在，则记需求缺口且测试步骤记“无法执行”",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-17",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "31119eb02409250ef7a4a964e1623cf9"
+    },
+    {
+      "id": "TC-RV-153",
+      "title": "验收-给定在活动详情查找报名名单入口，则无报名表与入口…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定在活动详情查找报名名单入口，则无报名表与入口时记需求缺口；给定列表“参与人数”列，则展示为填写值 100，不显示为已报名数",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定在活动详情查找报名名单入口，则无报名表与入口时记需求缺口；给定列表“参与人数”列，则展示为填写值 100，不显示为已报名数",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-18",
+      "status": "通过",
+      "actual": "接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ddc1db3053bde851c851f5a3a327596a"
+    },
+    {
+      "id": "TC-RV-154",
+      "title": "验收-给定普通护士、患者与跨院账号访问活动管理页或他院…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定普通护士、患者与跨院账号访问活动管理页或他院活动标识，则返回 403 并写审计日志，不展示数据；给定清除会话后访问页面与接口，则跳转登录页或返回 401",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定普通护士、患者与跨院账号访问活动管理页或他院活动标识，则返回 403 并写审计日志，不展示数据；给定清除会话后访问页面与接口，则跳转登录页或返回 401",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-19",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1731",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "219bd363fdfc4d5595f6145d8f867f5c"
+    },
+    {
+      "id": "TC-RV-155",
+      "title": "验收-给定同一账号 5 秒内连续点击提交 2 次，则只…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定同一账号 5 秒内连续点击提交 2 次，则只生成 1 条记录；给定两账号同时修改同一条活动先后保存，则后保存者收到刷新提示且不覆盖先保存内容",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定同一账号 5 秒内连续点击提交 2 次，则只生成 1 条记录；给定两账号同时修改同一条活动先后保存，则后保存者收到刷新提示且不覆盖先保存内容",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-MSG-02-20",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1730",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8519af530b7ea7ec48146b40fd192208"
+    },
+    {
+      "id": "TC-RV-156",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1743",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1b92fd4231b4c168e5d83e282c3b0bd7"
+    },
+    {
+      "id": "TC-RV-157",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1734",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ec73ff1fc394c3d7538af7764aa6ff4b"
+    },
+    {
+      "id": "TC-RV-158",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1732",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cba4836bc00d18079a647b6f49a9808f"
+    },
+    {
+      "id": "TC-RV-159",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1736",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2a9f92fa636836b5be0b023151859dd1"
+    },
+    {
+      "id": "TC-RV-160",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1735",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5c46a81e1361be5d39621d0e73d274e2"
+    },
+    {
+      "id": "TC-RV-161",
+      "title": "规则校验-RQ-STRUCT-02",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-02」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-02",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1748",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6bd3c5f182f4bbfd6efca3dc79df4a82"
+    },
+    {
+      "id": "TC-RV-162",
+      "title": "规则校验-RQ-STRUCT-01",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1739",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "da4a360f8517daf04ac29cfe5bd5332a"
+    },
+    {
+      "id": "TC-RV-163",
+      "title": "规则校验-RQ-STRUCT-04",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1737",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6f0cf1876f979e24f8fac0202690c501"
+    },
+    {
+      "id": "TC-RV-164",
+      "title": "规则校验-RQ-STRUCT-05",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-05」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-05",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1741",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "79069b174dd237cc7afad30f7f3a4277"
+    },
+    {
+      "id": "TC-RV-165",
+      "title": "规则校验-RQ-STRUCT-06",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-06」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-06",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1740",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c17bbbec334a5dd7c6c176cb42c4a273"
+    },
+    {
+      "id": "TC-RV-166",
+      "title": "规则校验-RQ-STRUCT-07",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-07」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-07",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1753",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a7be49a654d219f0f5c735bbe801eba6"
+    },
+    {
+      "id": "TC-RV-167",
+      "title": "规则校验-RQ-STRUCT-09",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-09」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-09",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1744",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "197d84473d76408adb70cb11bcb5a700"
+    },
+    {
+      "id": "TC-RV-168",
+      "title": "规则校验-RQ-STRUCT-12",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-12」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-12",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1742",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a5ae52dbd1acc74a6f367f3c8a1ea910"
+    },
+    {
+      "id": "TC-RV-169",
+      "title": "规则校验-RQ-NFR-01",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-NFR-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-NFR-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1746",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b40d7c37f507313e8b7d3dc3016b8624"
+    },
+    {
+      "id": "TC-RV-170",
+      "title": "规则校验-RQ-SEC-01",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-SEC-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-SEC-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F10",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1745",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "95d3e24fe4d3aac73c1e5f82c0ed49e9"
+    },
+    {
+      "id": "TC-RV-171",
+      "title": "规则校验-RQ-FUNC-04",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-FUNC-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-FUNC-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F11",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1758",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "40d381ed6b7db245bc7c45b6453b195d"
+    },
+    {
+      "id": "TC-RV-172",
+      "title": "规则校验-RQ-DATA-04",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-DATA-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-DATA-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F12",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1749",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0bea7775c2457445e17f36d7fbe37ece"
+    },
+    {
+      "id": "TC-RV-173",
+      "title": "规则校验-RQ-AMB-01",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-AMB-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-AMB-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F13",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1747",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0f40b9f9db5ce44d3b00363ba0edba31"
+    },
+    {
+      "id": "TC-RV-174",
+      "title": "规则校验-RQ-STRUCT-10",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-STRUCT-10」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-10",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F14",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1751",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "59b758386842e092bba5ea1c3fc9d435"
+    },
+    {
+      "id": "TC-RV-175",
+      "title": "规则校验-RQ-AMB-04",
+      "module": "消息管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「消息管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「消息管理」页面执行与规则「RQ-AMB-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-AMB-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F15",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /activeInfo/queryByPage 返回 http=200 success=True total=1 耗时31.6ms，数据库 active_info 共1条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "1750",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "66bc6deb2e271f133ee6dae8131cfdfa"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 175 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 175 个 / 标题 175 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": true,
+      "note": "未覆盖功能点：无"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}

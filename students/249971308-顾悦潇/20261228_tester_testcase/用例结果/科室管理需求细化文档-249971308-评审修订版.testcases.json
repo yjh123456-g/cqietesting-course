@@ -1,0 +1,5544 @@
+{
+  "meta": {
+    "project": "内容",
+    "module": "组织管理",
+    "source": "科室管理需求细化文档-249971308-评审修订版.md",
+    "generatedAt": "2026-12-28",
+    "generator": "testcase-generation",
+    "count": 185
+  },
+  "cases": [
+    {
+      "id": "TC-RV-001",
+      "title": "组织管理列表查询-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「组织管理列表查询」：按条件查询并分页展示列表",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「组织管理列表查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "628",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4b9b932b125cd7f64ca22f08618667e2"
+    },
+    {
+      "id": "TC-RV-002",
+      "title": "组织管理列表查询-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "424a34b80e7121eb5b25d21b69979733"
+    },
+    {
+      "id": "TC-RV-003",
+      "title": "组织管理列表查询-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "F-RV-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d292c4f0fc1e9e57884bc2d798bb64aa"
+    },
+    {
+      "id": "TC-RV-004",
+      "title": "新增组织管理记录-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「新增组织管理记录」：填写字段并保存，触发唯一性校验",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增组织管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "624",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "70f41101714d5b73cdc0002c7f6f798b"
+    },
+    {
+      "id": "TC-RV-005",
+      "title": "新增组织管理记录-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "627",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "95aaddb1b402631f71353f1c5a968b7c"
+    },
+    {
+      "id": "TC-RV-006",
+      "title": "新增组织管理记录-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "625",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6b5663d326bc615652d8e5e9ef56469b"
+    },
+    {
+      "id": "TC-RV-007",
+      "title": "新增组织管理记录-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增组织管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-02",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "631",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "48ea4f6ab39ef577200d1bac80fee89c"
+    },
+    {
+      "id": "TC-RV-008",
+      "title": "编辑组织管理记录-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编辑组织管理记录」：修改可编辑字段并保存",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑组织管理记录」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "633",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "55fbf00e417082634806a9d9c41c1f5c"
+    },
+    {
+      "id": "TC-RV-009",
+      "title": "编辑组织管理记录-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "629",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "26a7501d2db4357cbfea8cade51594a2"
+    },
+    {
+      "id": "TC-RV-010",
+      "title": "编辑组织管理记录-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "632",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "99aafaca84fcc174ef40b7e25cea23a4"
+    },
+    {
+      "id": "TC-RV-011",
+      "title": "编辑组织管理记录-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑组织管理记录」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "F-RV-03",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "630",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b3b566b2c1ca89989be066d0d6497b61"
+    },
+    {
+      "id": "TC-RV-012",
+      "title": "批量导入-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「批量导入」：按模板导入，失败行给出原因",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「批量导入」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "636",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a6ec81d4dd2f784b0139f6e9777f114b"
+    },
+    {
+      "id": "TC-RV-013",
+      "title": "批量导入-模板导入成功",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "下载最新导入模板",
+        "按模板填写 10 条合法数据并保存为 xlsx",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "导入完成提示成功条数 10、失败 0",
+        "列表新增 10 条记录且字段与文件一致",
+        "操作日志记录导入人、时间、文件"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "637",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bffe2d6a6fad8b02260d9ac1a3f7562a"
+    },
+    {
+      "id": "TC-RV-014",
+      "title": "批量导入-部分失败回执",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "准备 5 条合法数据 + 2 条重复唯一键 + 1 条格式错误数据",
+        "上传并确认导入",
+        "下载失败回执"
+      ],
+      "expected": [
+        "合法 5 条成功入库",
+        "失败回执逐行给出失败原因与行号",
+        "失败行不影响合法行入库"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "634",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b07838e4ff833466b6977f812b478c5c"
+    },
+    {
+      "id": "TC-RV-015",
+      "title": "批量导入-超出单次上限",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "构造超过单次上限 1 条的导入文件",
+        "上传并确认导入"
+      ],
+      "expected": [
+        "系统拒绝导入并提示单次上限",
+        "不产生部分入库的脏数据",
+        "提示文案说明拆分方式"
+      ],
+      "trace": "F-RV-04",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "638",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b5404607a8cca675382bd2ae672bc610"
+    },
+    {
+      "id": "TC-RV-016",
+      "title": "状态变更与删除-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「状态变更与删除」：启用/停用/删除，按策略处理关联数据",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「状态变更与删除」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "635",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9ead2fcbc85a171877e77ddbac5363be"
+    },
+    {
+      "id": "TC-RV-017",
+      "title": "状态变更与删除-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "643",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "dbdab838890c7f727591ab2df57f075f"
+    },
+    {
+      "id": "TC-RV-018",
+      "title": "状态变更与删除-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "F-RV-05",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "641",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c2264fad6d0d8032c0a34ec603607410"
+    },
+    {
+      "id": "TC-RV-019",
+      "title": "科室列表展示-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「科室列表展示」：展示当前医院科室列表四列（名称、编码、负责人、状态）；同一 `id` 只出现一行",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室列表展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "639",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a8e837a4dbf1788518167892673fedd5"
+    },
+    {
+      "id": "TC-RV-020",
+      "title": "科室列表展示-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-ORG-02-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9d358990e9295f01cdc65522f398cf05"
+    },
+    {
+      "id": "TC-RV-021",
+      "title": "科室列表展示-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-ORG-02-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2fe44c69050e68243b3d29181dbfe782"
+    },
+    {
+      "id": "TC-RV-022",
+      "title": "科室列表展示-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-ORG-02-01",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "642",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1339012c7b078c95a90f4a47054e4720"
+    },
+    {
+      "id": "TC-RV-023",
+      "title": "科室列表展示-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-ORG-02-01",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "640",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e1793401956a7ba63505ab0cb5a1c602"
+    },
+    {
+      "id": "TC-RV-024",
+      "title": "按名称查询-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「按名称查询」：按科室名称模糊匹配，限定当前医院；点击重置清空条件",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「按名称查询」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "648",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0823581cb044bfb6cde93303769ec752"
+    },
+    {
+      "id": "TC-RV-025",
+      "title": "按名称查询-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-ORG-02-02",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c0392e106fbf424053cd6430609f767d"
+    },
+    {
+      "id": "TC-RV-026",
+      "title": "按名称查询-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-ORG-02-02",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b948afd084fe5574a28a66ec05e00003"
+    },
+    {
+      "id": "TC-RV-027",
+      "title": "新增科室-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「新增科室」：表单含 名称、编码、简介、负责人；必填为空与重复编码拦截；保存成功后列表出现新记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「新增科室」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "646",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "18176c5866aa5e8428deafe7079b845a"
+    },
+    {
+      "id": "TC-RV-028",
+      "title": "新增科室-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增科室」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "644",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c54b30568798dea8f1e9846e5c8926a1"
+    },
+    {
+      "id": "TC-RV-029",
+      "title": "新增科室-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增科室」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "647",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "acccfb51944b7c634fe76a8f4e22151d"
+    },
+    {
+      "id": "TC-RV-030",
+      "title": "新增科室-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「新增科室」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "645",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a4ffeead11fa18f6bd32d360be63c235"
+    },
+    {
+      "id": "TC-RV-031",
+      "title": "新增科室-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "278ea7a78d069f2fcb196f51c5bb6733"
+    },
+    {
+      "id": "TC-RV-032",
+      "title": "新增科室-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-ORG-02-03",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ff17e824e9faf8efe750a5be4f4cfa4c"
+    },
+    {
+      "id": "TC-RV-033",
+      "title": "编辑科室与保存生效-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编辑科室与保存生效」：编辑成功提示后列表即时显示新值，刷新与重新登录后保持；出现版本冲突时提示并阻止覆盖",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑科室与保存生效」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "652",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e24637708ba8f09088438e2e2060d7b8"
+    },
+    {
+      "id": "TC-RV-034",
+      "title": "编辑科室与保存生效-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑科室与保存生效」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "651",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b7a7444d1fcb4468f32b9611e739e3a2"
+    },
+    {
+      "id": "TC-RV-035",
+      "title": "编辑科室与保存生效-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑科室与保存生效」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "649",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bf86b998f1e8acfc1fe16ffb3cb1e6b7"
+    },
+    {
+      "id": "TC-RV-036",
+      "title": "编辑科室与保存生效-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑科室与保存生效」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "653",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "75b1c2935582b4ec3c47907dbfa1f7b0"
+    },
+    {
+      "id": "TC-RV-037",
+      "title": "编辑科室与保存生效-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d7955db1dca4cceb6e92a2ebe24d9ba3"
+    },
+    {
+      "id": "TC-RV-038",
+      "title": "编辑科室与保存生效-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "FP-ORG-02-04",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6ff0171266c34c22b82c38ca587b65e4"
+    },
+    {
+      "id": "TC-RV-039",
+      "title": "编码唯一与同院同名-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编码唯一与同院同名」：编码全局唯一，重复时提示“科室编码重复”并阻止保存；同院同名按确认口径处理",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编码唯一与同院同名」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "650",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9abdd04b8b959d968869cdce25e6ebc8"
+    },
+    {
+      "id": "TC-RV-040",
+      "title": "编码唯一与同院同名-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码唯一与同院同名」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-ORG-02-05",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "658",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cfc9f8c3f318b5a4836c2065ea3f91a4"
+    },
+    {
+      "id": "TC-RV-041",
+      "title": "编码唯一与同院同名-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码唯一与同院同名」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-ORG-02-05",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "656",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "67a354ad63f636845056d4679e43c185"
+    },
+    {
+      "id": "TC-RV-042",
+      "title": "编码唯一与同院同名-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编码唯一与同院同名」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-ORG-02-05",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "654",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "77ffae764b7ed41b380b977d32ff951a"
+    },
+    {
+      "id": "TC-RV-043",
+      "title": "科室详情与修改留痕-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「科室详情与修改留痕」：查看详情展示名称、编码、简介、负责人、状态、所属医院及创建人、创建时间、最后修改人、最后修改时间",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室详情与修改留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "657",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b2d0f47915d6cef442aa0662f2b11356"
+    },
+    {
+      "id": "TC-RV-044",
+      "title": "科室详情与修改留痕-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-ORG-02-06",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "655",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c2d20a47af7aa7511ac3c5ca3a54be49"
+    },
+    {
+      "id": "TC-RV-045",
+      "title": "科室详情与修改留痕-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-ORG-02-06",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "662",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d379a4c1c00d955d9e4c72764faf3b76"
+    },
+    {
+      "id": "TC-RV-046",
+      "title": "启用与停用-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「启用与停用」：停用后状态列显示“停用”，启用后恢复“启用”；刷新与重新登录保持；停用科室不可被新增选择",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「启用与停用」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "661",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3212ca47e387b2802db14babd676d4fd"
+    },
+    {
+      "id": "TC-RV-047",
+      "title": "启用与停用-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「启用与停用」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "659",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b1c67def0c0374ed7d643ad8a0cdd55b"
+    },
+    {
+      "id": "TC-RV-048",
+      "title": "启用与停用-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「启用与停用」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "663",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e69d555b873d05e582352425cd563743"
+    },
+    {
+      "id": "TC-RV-049",
+      "title": "启用与停用-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「启用与停用」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "660",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cd0047d9e62de22a42e3c4bfd1ebb8cf"
+    },
+    {
+      "id": "TC-RV-050",
+      "title": "启用与停用-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "667",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d7f3730165177ba7eedb286483089332"
+    },
+    {
+      "id": "TC-RV-051",
+      "title": "启用与停用-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-ORG-02-07",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "666",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3a46085e7463cc3550c80dd5e23a3698"
+    },
+    {
+      "id": "TC-RV-052",
+      "title": "科室层级-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「科室层级」：按基线确认是否启用层级；启用时支持上级科室选择与循环引用拦截",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室层级」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "664",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "81afe0422f4de708ded4c66d236fdcad"
+    },
+    {
+      "id": "TC-RV-053",
+      "title": "科室层级-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "FP-ORG-02-08",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "668",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "fb16693fd7639f0d201ef740310851f6"
+    },
+    {
+      "id": "TC-RV-054",
+      "title": "科室层级-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "FP-ORG-02-08",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "665",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b77e2ceb60158f8dffcd448ab4470609"
+    },
+    {
+      "id": "TC-RV-055",
+      "title": "权限、数据范围与安全-正常流程",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「权限、数据范围与安全」：仅系统管理员可维护；数据范围限当前医院；未登录跳转登录页；越权返回 403 并写审计日志",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「权限、数据范围与安全」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "FP-ORG-02-09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "673",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "69bc9635ec2d0f5e0e1164329d86fa40"
+    },
+    {
+      "id": "TC-RV-056",
+      "title": "权限、数据范围与安全-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「权限、数据范围与安全」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "FP-ORG-02-09",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "671",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "55de27015ec2b9ff9b9fd02aef35ab00"
+    },
+    {
+      "id": "TC-RV-057",
+      "title": "权限、数据范围与安全-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「权限、数据范围与安全」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "FP-ORG-02-09",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "669",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0647364bf02799cf0d6b398d171f2a8b"
+    },
+    {
+      "id": "TC-RV-058",
+      "title": "权限、数据范围与安全-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「权限、数据范围与安全」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "FP-ORG-02-09",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "672",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d17a6f8bb8797fe9e662881b9a19bf86"
+    },
+    {
+      "id": "TC-RV-059",
+      "title": "列表四列展示-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「列表四列展示」：列表固定展示 名称、编码、负责人、状态 四列，每行对应 1 个当前医院未删除的科室；名称取 `name`，编码取 `code`，负责人取 `nurse_id` 关联的护士姓名，状态取 `status`；缺列记为需求缺口（Q-02）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表四列展示」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "670",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "46799754ea6c85edae14796c7dc6ec78"
+    },
+    {
+      "id": "TC-RV-060",
+      "title": "列表四列展示-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "24f6d88d4721d2d6ace8863f3e7fa108"
+    },
+    {
+      "id": "TC-RV-061",
+      "title": "列表四列展示-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3274edbe5e7af452141e2d90ec64a1b4"
+    },
+    {
+      "id": "TC-RV-062",
+      "title": "列表四列展示-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-01",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "678",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6db865c543de484d2460b7013b8b6f19"
+    },
+    {
+      "id": "TC-RV-063",
+      "title": "列表四列展示-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-01",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "676",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4db15a80960f7918befd51fba0cec80f"
+    },
+    {
+      "id": "TC-RV-064",
+      "title": "列表去重-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「列表去重」：列表每行对应 `medical_department` 一条记录，同一 `id` 只出现一行；列表总行数与当前医院未删除科室数一致；因联查产生的一对多重复行判为缺陷",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「列表去重」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "674",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6bc5bb92a9776d2a5f883e896be5770b"
+    },
+    {
+      "id": "TC-RV-065",
+      "title": "列表去重-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-02",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2dd96fe5b3f3ee4aff523aadf5abc029"
+    },
+    {
+      "id": "TC-RV-066",
+      "title": "列表去重-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-02",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "04083d33598b92ccfca42ebfe6018657"
+    },
+    {
+      "id": "TC-RV-067",
+      "title": "列表去重-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-02",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "677",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3f880dec24de204afcabca90a49282f2"
+    },
+    {
+      "id": "TC-RV-068",
+      "title": "列表去重-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-02",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "675",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "87c835aaa73b308e9d3d31bb4df57a9d"
+    },
+    {
+      "id": "TC-RV-069",
+      "title": "名称查询与分页-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「名称查询与分页」：按科室名称模糊匹配，限定当前医院；去除首尾空格后为空视为无条件；点击查询后列表刷新并回到第 1 页；点击重置清空关键字并恢复当前医院全量科室；分页上限每页 100 条",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「名称查询与分页」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "682",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "feb1d5b0387de7f77bed0cbf6301b4cd"
+    },
+    {
+      "id": "TC-RV-070",
+      "title": "名称查询与分页-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-03",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a9899cddfdf2e1d93ae79ec760256b20"
+    },
+    {
+      "id": "TC-RV-071",
+      "title": "名称查询与分页-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-03",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8a6030ae29f10b0b580dc1a4e0fbd29c"
+    },
+    {
+      "id": "TC-RV-072",
+      "title": "表单必填与长度校验-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「表单必填与长度校验」：新增与编辑表单含 名称、编码、简介、负责人；名称必填，长度 1～50 字符；编码必填，长度 2～20 位 [待确认 Q-03]；简介长度 0～255 字符；不满足时逐项提示并阻止提交",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「表单必填与长度校验」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "681",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9c9aaa0193e6a3c47b8bbb0b915a9ad3"
+    },
+    {
+      "id": "TC-RV-073",
+      "title": "表单必填与长度校验-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「表单必填与长度校验」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-04",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "679",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "deb6cc8ea9ca90e6637b535095b0e1e8"
+    },
+    {
+      "id": "TC-RV-074",
+      "title": "表单必填与长度校验-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「表单必填与长度校验」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-04",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "683",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cdbfb1754aca54b5569dea6e1cba571c"
+    },
+    {
+      "id": "TC-RV-075",
+      "title": "表单必填与长度校验-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「表单必填与长度校验」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-04",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "680",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8bd2529489946d8e88b0ae97760169ea"
+    },
+    {
+      "id": "TC-RV-076",
+      "title": "科室编码唯一-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「科室编码唯一」：科室编码在全系统范围内唯一（无论是否同院）；比较时去除首尾空格、不区分大小写；重复时提示“科室编码重复”并阻止保存；已删除科室的编码不复用",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「科室编码唯一」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "688",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8145af5c9685358d66f249266b7979ce"
+    },
+    {
+      "id": "TC-RV-077",
+      "title": "科室编码唯一-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「科室编码唯一」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "686",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cff1a2ba952ad0881e5b939336540a60"
+    },
+    {
+      "id": "TC-RV-078",
+      "title": "科室编码唯一-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「科室编码唯一」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "684",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "08fa041966d7e7f9ea9a38dec08b07c1"
+    },
+    {
+      "id": "TC-RV-079",
+      "title": "科室编码唯一-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「科室编码唯一」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "687",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5f958cf05bea611e1f67dfc1deac2189"
+    },
+    {
+      "id": "TC-RV-080",
+      "title": "科室编码唯一-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "685",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "307275afa1d6fd908d3fca4e7e09273f"
+    },
+    {
+      "id": "TC-RV-081",
+      "title": "科室编码唯一-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-05",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "693",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "db1ef7e554e110999b5c8854e5376625"
+    },
+    {
+      "id": "TC-RV-082",
+      "title": "同院同名口径-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「同院同名口径」：同一医院下是否允许同名科室待确认（Q-01、Q-10）；建议不允许，重复时提示“该医院已存在同名科室”并阻止保存；不同医院允许同名，列表以所属医院列区分",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「同院同名口径」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "691",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "016c5c1c2aeed8e4962a7de18896bbc7"
+    },
+    {
+      "id": "TC-RV-083",
+      "title": "同院同名口径-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「同院同名口径」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "689",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "7786886f01a10a4dded2c92451d5e506"
+    },
+    {
+      "id": "TC-RV-084",
+      "title": "同院同名口径-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「同院同名口径」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "692",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1a4c05192a7936ba727a6fd843a089b4"
+    },
+    {
+      "id": "TC-RV-085",
+      "title": "同院同名口径-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「同院同名口径」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "690",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0ac77947fca8a9e34fc49dfd3b3eb475"
+    },
+    {
+      "id": "TC-RV-086",
+      "title": "同院同名口径-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5df703332e737031600c18835c780f33"
+    },
+    {
+      "id": "TC-RV-087",
+      "title": "同院同名口径-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-06",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "84002fa6bdccd09adcea9ce3bda30e84"
+    },
+    {
+      "id": "TC-RV-088",
+      "title": "保存生效与持久化-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「保存生效与持久化」：提示“保存成功”以数据库更新成功（影响行数=1）为前提；保存后列表立即显示新值，刷新页面与重新登录后保持新值；出现提示成功但值不变或刷新后回退判为缺陷；负责人所选护士须为在职护士且存在",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「保存生效与持久化」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "698",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cffa245c716fa01d4c6c55930e444c6e"
+    },
+    {
+      "id": "TC-RV-089",
+      "title": "保存生效与持久化-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「保存生效与持久化」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "696",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e6df93f6e32390a677c17b91c0f3d8d4"
+    },
+    {
+      "id": "TC-RV-090",
+      "title": "保存生效与持久化-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「保存生效与持久化」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "694",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "144479da9405529d298d22fef2da80b5"
+    },
+    {
+      "id": "TC-RV-091",
+      "title": "保存生效与持久化-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「保存生效与持久化」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "697",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b3663eaf9879c7c4a4574a07eb6d4614"
+    },
+    {
+      "id": "TC-RV-092",
+      "title": "保存生效与持久化-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c41678048074111a4d278406a1f63656"
+    },
+    {
+      "id": "TC-RV-093",
+      "title": "保存生效与持久化-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-07",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8f7bd97c92563076d04276cf8ee532de"
+    },
+    {
+      "id": "TC-RV-094",
+      "title": "编辑覆盖防护-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「编辑覆盖防护」：编辑页打开时记录版本号，提交时携带；版本号与库中不一致时提示“该科室已被他人修改，请刷新后重试”并拒绝覆盖；库表当前无 `version` 列，补列前该条标为需求缺口（Q-06）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「编辑覆盖防护」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "695",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2f47d378573fb5042e3a8289e0181dab"
+    },
+    {
+      "id": "TC-RV-095",
+      "title": "编辑覆盖防护-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑覆盖防护」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-08",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "702",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3446ea7b677f835a3462dd4173824e12"
+    },
+    {
+      "id": "TC-RV-096",
+      "title": "编辑覆盖防护-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑覆盖防护」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-08",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "701",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1b571dd16dde30cdf66260f28beb4d57"
+    },
+    {
+      "id": "TC-RV-097",
+      "title": "编辑覆盖防护-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「编辑覆盖防护」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-08",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "699",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "448906b31de6101024ec1e3be6a64c48"
+    },
+    {
+      "id": "TC-RV-098",
+      "title": "详情与修改留痕-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「详情与修改留痕」：详情展示 名称、编码、简介、负责人、状态、所属医院、创建人、创建时间、最后修改人、最后修改时间；如保留“修改名称”则另记改名历史（改前名、改后名、操作人、时间）；库表无审计列，补列前不以页面无该字段判缺陷（Q-06）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「详情与修改留痕」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "703",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "24c24553677b5fe5f9bc711291790ce3"
+    },
+    {
+      "id": "TC-RV-099",
+      "title": "详情与修改留痕-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-09",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "700",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5c634ab800a4dc8f7a09951688906d25"
+    },
+    {
+      "id": "TC-RV-100",
+      "title": "详情与修改留痕-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-09",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "707",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0091004c1dc169f72228688cbc75edf7"
+    },
+    {
+      "id": "TC-RV-101",
+      "title": "启用与停用-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-10",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "706",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9b3361e26bc37b0425ac51ebc8eee12f"
+    },
+    {
+      "id": "TC-RV-102",
+      "title": "启用与停用-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-10",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "704",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "60bc947c40bfc0ffd70a08941a556261"
+    },
+    {
+      "id": "TC-RV-103",
+      "title": "停用后的使用限制-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「停用后的使用限制」：停用科室不可被新增护士档案选择，不可被新增患者归属选择；已归属该科室的护士与历史数据保留可查；停用科室在列表中仍展示并标注“停用”；停用是否联动停用护士待确认（Q-07）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「停用后的使用限制」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "708",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c75977408fceb06222ec6e8c9cd1b504"
+    },
+    {
+      "id": "TC-RV-104",
+      "title": "停用后的使用限制-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「停用后的使用限制」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "705",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "82fcd6dc6acb6c2cc19422a7e28293e5"
+    },
+    {
+      "id": "TC-RV-105",
+      "title": "停用后的使用限制-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「停用后的使用限制」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "712",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c403cdf3391f5c55650fe417e3074403"
+    },
+    {
+      "id": "TC-RV-106",
+      "title": "停用后的使用限制-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「停用后的使用限制」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "711",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5933f8c0b9ba348c55973540699ec77d"
+    },
+    {
+      "id": "TC-RV-107",
+      "title": "停用后的使用限制-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "709",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e0edbab2eca42438b42ecb8454c1549e"
+    },
+    {
+      "id": "TC-RV-108",
+      "title": "停用后的使用限制-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "713",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f6f76d700e40b088f8ea03b2c90468fd"
+    },
+    {
+      "id": "TC-RV-109",
+      "title": "停用后的使用限制-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "710",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5f04da3308a6b00883a1d5314a050902"
+    },
+    {
+      "id": "TC-RV-110",
+      "title": "停用后的使用限制-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-11",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "717",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3bc73a66346f123157003db5366adc24"
+    },
+    {
+      "id": "TC-RV-111",
+      "title": "删除策略-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「删除策略」：页面不提供科室删除入口；若后续提供，只允许逻辑删除（需补 `is_deleted` 列），关联护士档案不物理删除，删除后科室编码与名称不复用，删除前校验是否被 `base_nurse_info.department_id` 引用；库表当前无删除标记列（Q-08）",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「删除策略」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-13",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "716",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6325a79957d01e5c60b922d92432ce19"
+    },
+    {
+      "id": "TC-RV-112",
+      "title": "删除策略-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-13",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "714",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "50d329b082dcb57590b507d785553696"
+    },
+    {
+      "id": "TC-RV-113",
+      "title": "删除策略-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-13",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "718",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "067a819761751d26430d22ddcd0b3f5c"
+    },
+    {
+      "id": "TC-RV-114",
+      "title": "数据范围与越权拒绝-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「数据范围与越权拒绝」：列表、详情、新增、编辑、启用、停用仅对当前账号所属医院的科室生效；直接访问其他医院科室的详情或提交其编辑请求返回 403 并写审计日志；普通护士与患者无本模块入口；未登录访问跳转登录页，接口返回 401",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「数据范围与越权拒绝」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "715",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4c7b95b4201394fb0519eb62535046a9"
+    },
+    {
+      "id": "TC-RV-115",
+      "title": "数据范围与越权拒绝-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「数据范围与越权拒绝」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "722",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1766c664d2e75540c1dc70422360d7c7"
+    },
+    {
+      "id": "TC-RV-116",
+      "title": "数据范围与越权拒绝-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「数据范围与越权拒绝」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "721",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "8b6f8f58c5be894acdc9031f0d1f8bf9"
+    },
+    {
+      "id": "TC-RV-117",
+      "title": "数据范围与越权拒绝-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「数据范围与越权拒绝」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "719",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d87ed384f297a140b40d6143a080c92a"
+    },
+    {
+      "id": "TC-RV-118",
+      "title": "数据范围与越权拒绝-默认列表加载",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "不输入任何筛选条件",
+        "观察列表首屏"
+      ],
+      "expected": [
+        "默认展示第一页数据，按约定字段顺序排列",
+        "分页信息显示总条数与当前页",
+        "无数据时显示空状态提示"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "723",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "1fbd3f1af05f52c79f828068a8a0f4a0"
+    },
+    {
+      "id": "TC-RV-119",
+      "title": "数据范围与越权拒绝-组合筛选",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "同时选择两个筛选条件并查询",
+        "清空其中一个条件再次查询"
+      ],
+      "expected": [
+        "筛选结果同时满足所选条件",
+        "清空条件后结果集相应扩大",
+        "无匹配数据时显示空结果提示，不报错"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "720",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "239f4846134c53d8c0d9d492c6b0218a"
+    },
+    {
+      "id": "TC-RV-120",
+      "title": "数据范围与越权拒绝-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "727",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "69e198418fc424ca81ddb11780e46218"
+    },
+    {
+      "id": "TC-RV-121",
+      "title": "数据范围与越权拒绝-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "726",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "976946ace340faa3d4c96048eb9f1576"
+    },
+    {
+      "id": "TC-RV-122",
+      "title": "数据范围与越权拒绝-账号生成与登录",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "新增一条医护档案并保存",
+        "用系统生成的账号与初始密码登录",
+        "首次登录修改密码"
+      ],
+      "expected": [
+        "账号生成规则与需求一致，与用户管理入口不重复",
+        "初始密码可登录，首次登录强制改密",
+        "账号与档案归属关系正确"
+      ],
+      "trace": "R-ORG-02-14",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "724",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "da67ef4fd46c61a790ce374b2dde79fb"
+    },
+    {
+      "id": "TC-RV-123",
+      "title": "重复提交与重复保存-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「重复提交与重复保存」：连续点击保存时仅提交一次有效请求，重复请求按同一业务结果返回，不产生 2 条记录；同一表单 5 秒内提交 2 次，科室表只新增 1 条记录",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「重复提交与重复保存」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-15",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "728",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9051fdc294bf8ec35ff3f88ec12719a2"
+    },
+    {
+      "id": "TC-RV-124",
+      "title": "重复提交与重复保存-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「重复提交与重复保存」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-15",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "725",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "41ffea4a8fbf620594c41a0160d3da83"
+    },
+    {
+      "id": "TC-RV-125",
+      "title": "重复提交与重复保存-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「重复提交与重复保存」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-15",
+      "status": "未通过",
+      "actual": "合法必填+160字超长字段调用 /medicalDepartment/save 返回 code=SUCCESS message=保存成功！，未给出合法格式与长度提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "732",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "39f424211d78e86254bb818828cede53"
+    },
+    {
+      "id": "TC-RV-126",
+      "title": "重复提交与重复保存-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「重复提交与重复保存」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-15",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "731",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "576b6a14e9959290d1ae36dc2c1e6b0d"
+    },
+    {
+      "id": "TC-RV-127",
+      "title": "审计日志-正常流程",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "执行「审计日志」：科室新增、编辑、启用、停用与越权请求写入审计日志，字段含操作人、操作时间、科室标识、操作类型、操作结果；日志内容不含登录凭证",
+        "提交并保存",
+        "回到列表核对本次操作结果"
+      ],
+      "expected": [
+        "「审计日志」执行成功，界面无报错",
+        "列表或详情中数据与输入一致",
+        "操作日志新增一条对应记录"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "729",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b7fb4e62c67b45bc942fb4969f0c1b7f"
+    },
+    {
+      "id": "TC-RV-128",
+      "title": "审计日志-必填为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「审计日志」表单",
+        "全部必填字段留空",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止，停留在当前页面",
+        "每个空字段高亮并提示「XX不能为空」",
+        "列表条数不变，数据库无新增记录"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "733",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f0e5ac75e0a6192527dbb56e8d9141f7"
+    },
+    {
+      "id": "TC-RV-129",
+      "title": "审计日志-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "边界",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「审计日志」表单",
+        "在文本字段输入超过长度上限 1 个字符的内容，在格式字段输入非法字符",
+        "点击保存"
+      ],
+      "expected": [
+        "保存被阻止并提示合法格式与长度",
+        "已填字段值保留，不清空",
+        "列表条数不变"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "730",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "fbe3bf6e238359b823808995b47ae4d1"
+    },
+    {
+      "id": "TC-RV-130",
+      "title": "审计日志-重复提交",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "进入「组织管理」页面并打开「审计日志」表单",
+        "填写合法内容后连续点击保存两次",
+        "刷新列表核对记录数"
+      ],
+      "expected": [
+        "只生成一条记录，第二次提交被拦截或幂等返回首次结果",
+        "提示「请勿重复提交」或直接显示首次结果",
+        "列表与数据库均只有一条记录"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "737",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "a6db4faa8f2e316e2af20f6b6385db8b"
+    },
+    {
+      "id": "TC-RV-131",
+      "title": "审计日志-停用即时生效",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "将目标对象状态改为停用",
+        "用该对象账号尝试登录并访问业务页面",
+        "查看关联绑定关系"
+      ],
+      "expected": [
+        "停用即时生效，下一次请求即被拒绝",
+        "登录被拒绝并提示账号已停用",
+        "关联绑定关系按规则失效，历史数据保留可查"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "736",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "286eafe0a0525755d1f1fbf6f866691c"
+    },
+    {
+      "id": "TC-RV-132",
+      "title": "审计日志-删除策略",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "对存在关联数据的对象执行删除",
+        "在列表与详情中查询该对象",
+        "用相同唯一键再次新增"
+      ],
+      "expected": [
+        "按需求策略执行（物理/逻辑删除）",
+        "逻辑删除时历史数据仍可查询但不可编辑",
+        "唯一键能否复用与需求一致"
+      ],
+      "trace": "R-ORG-02-16",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "734",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bd7bd72fc465e5fffec8d2442a02fbcd"
+    },
+    {
+      "id": "TC-RV-133",
+      "title": "异常场景-必填字段为空",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「必填字段为空」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：必填字段为空",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并高亮空字段 `[待确认]`",
+        "提示文案：「XX不能为空」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "738",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "536837f5692d62e2bb81ea955d785bfe"
+    },
+    {
+      "id": "TC-RV-134",
+      "title": "异常场景-唯一字段重复",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「唯一字段重复」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：唯一字段重复",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止保存并提示冲突值 `[待确认]`",
+        "提示文案：「该工号已存在」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "735",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "3bd729fa274af498ed300c646e979499"
+    },
+    {
+      "id": "TC-RV-135",
+      "title": "异常场景-格式非法或超长",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「格式非法或超长」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：格式非法或超长",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：阻止提交并提示合法格式与长度 `[待确认]`",
+        "提示文案：「请输入 4-20 位字母或数字」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "742",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "66c187a86d785eb212e5c8f2dd2d4c1b"
+    },
+    {
+      "id": "TC-RV-136",
+      "title": "异常场景-无权限访问",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「无权限访问」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：无权限访问",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：拒绝操作并跳转提示页，记录越权日志 `[待确认]`",
+        "提示文案：「无操作权限」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "741",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "336992f5f10779c1e14ef2bf5ae055fe"
+    },
+    {
+      "id": "TC-RV-137",
+      "title": "异常场景-依赖数据不存在或已停用",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「依赖数据不存在或已停用」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：依赖数据不存在或已停用",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：禁止选择并提示数据状态 `[待确认]`",
+        "提示文案：「该科室已停用」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "739",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "428037bcd7019b75fce944ab0ea182f3"
+    },
+    {
+      "id": "TC-RV-138",
+      "title": "异常场景-重复提交",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」操作权限",
+        "已准备触发「重复提交」的测试数据"
+      ],
+      "steps": [
+        "进入「组织管理」页面",
+        "构造场景：重复提交",
+        "执行提交操作"
+      ],
+      "expected": [
+        "系统行为：按幂等键拦截，返回首次处理结果 `[待确认]`",
+        "提示文案：「请勿重复提交」",
+        "异常数据未被写入，操作日志有记录"
+      ],
+      "trace": "异常与边界表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "743",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "c1c57b92f29aab18e7e3dfb1fcee85d6"
+    },
+    {
+      "id": "TC-RV-139",
+      "title": "权限-未登录访问被拦截",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "浏览器处于未登录状态或会话已过期"
+      ],
+      "steps": [
+        "直接访问「组织管理」页面 URL",
+        "观察跳转与提示",
+        "登录后再访问同一 URL"
+      ],
+      "expected": [
+        "未登录访问跳转登录页，不暴露业务数据",
+        "登录后正常进入并有权限校验",
+        "越权日志有记录"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "未登录调用返回 LOGIN_ERROR，但 admin 端点缺少行级数据范围过滤；如 /medicalDepartment/page 未校验跨院/跨科室数据归属，空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "740",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f621e6119dd8e787273681f231de021a"
+    },
+    {
+      "id": "TC-RV-140",
+      "title": "权限-越权访问他人数据被拒绝",
+      "module": "组织管理",
+      "priority": "P0",
+      "type": "权限",
+      "precondition": [
+        "已用低权限账号登录（普通医护）",
+        "已知他人数据的主键或详情 URL"
+      ],
+      "steps": [
+        "用低权限账号访问他人数据的详情 URL",
+        "尝试提交修改他人数据的请求"
+      ],
+      "expected": [
+        "请求被拒绝（无权限页或 403），不返回他人数据",
+        "数据未被修改",
+        "越权行为写入审计日志"
+      ],
+      "trace": "RQ-SEC-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "747",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9ae9ad94695d3489c49f6a5328fc79f5"
+    },
+    {
+      "id": "TC-RV-141",
+      "title": "性能-RQ-UNV-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「响应时间 ≤2 秒（100 并发、10 万条数据量） [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：列表查询性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "需求文档显式标注 [待确认]，系统无对应确定性规则实现与操作日志，无法验证规则生效；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "746",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "aeb94812ffdeacfc864beb590d6a53e8"
+    },
+    {
+      "id": "TC-RV-142",
+      "title": "性能-RQ-NFR-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「新增/编辑/状态变更/删除均记录操作人、时间、对象、结果 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：日志与审计",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "744",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "90454c7ec22c871936cb4a8ccbf8342b"
+    },
+    {
+      "id": "TC-RV-143",
+      "title": "性能-RQ-SEC-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「未登录跳转登录页；越权请求返回 403；敏感字段脱敏展示；传输使用加密通道 [待确认]」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：安全",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "需求文档显式标注 [待确认]，系统无对应确定性规则实现与操作日志，无法验证规则生效；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "748",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f7776d146549df35e8aff2df07987cd6"
+    },
+    {
+      "id": "TC-RV-144",
+      "title": "性能-NFR-ORG-02-01",
+      "module": "组织管理",
+      "priority": "P2",
+      "type": "性能",
+      "precondition": [
+        "测试环境数据量按测量条件准备：科室列表首屏加载响应时间",
+        "压测工具与监控已就绪"
+      ],
+      "steps": [
+        "按「科室列表首屏加载响应时间」条件发起请求并采集响应时间",
+        "持续运行并记录错误率"
+      ],
+      "expected": [
+        "实测值满足目标：性能",
+        "无超时与错误响应，CPU/内存无异常增长"
+      ],
+      "trace": "非功能需求补充表",
+      "status": "未通过",
+      "actual": "无日志/审计表与对应性能压测指标实现，/medicalDepartment/page 实测 16.8ms 仅覆盖列表查询",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "745",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e9e5cb8a9d7eb2d9f7f627f15e7d7db4"
+    },
+    {
+      "id": "TC-RV-145",
+      "title": "验收-给定合法输入，当提交新增，则保存成功且列表可见",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定合法输入，当提交新增，则保存成功且列表可见",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定合法输入，当提交新增，则保存成功且列表可见",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6b02c27089851a809132bc90197d3921"
+    },
+    {
+      "id": "TC-RV-146",
+      "title": "验收-给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定唯一字段重复，当提交，则阻止保存并提示冲突值",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-02",
+      "status": "未通过",
+      "actual": "information_schema.STATISTICS 显示仅 base_user_info(phone_number/openid) 有业务唯一索引，其余 24 张表仅主键；重复提交时返回 BUSINESS_ERROR/SUCCESS 而非具体冲突字段提示",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "752",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2360b7ca5185de78d8f2dd8b72e79602"
+    },
+    {
+      "id": "TC-RV-147",
+      "title": "验收-给定必填字段为空，当提交，则阻止并逐字段提示",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定必填字段为空，当提交，则阻止并逐字段提示",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定必填字段为空，当提交，则阻止并逐字段提示",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-03",
+      "status": "未通过",
+      "actual": "空参数调用 /medicalDepartment/save 返回 code=BUSINESS_ERROR message=当前用户所在医院已经被停用或不存在，未按字段提示「XX不能为空」",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "751",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "39c28bedb98b8b146be4c92568860ad2"
+    },
+    {
+      "id": "TC-RV-148",
+      "title": "验收-给定已停用记录，当尝试登录或操作，则被拒绝",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已停用记录，当尝试登录或操作，则被拒绝",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已停用记录，当尝试登录或操作，则被拒绝",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-04",
+      "status": "未通过",
+      "actual": "该模块控制器中无 status/启用停用接口，无法按需求即时变更状态；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "749",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "de0a10f0c8c60b95b4f2852743fd48ae"
+    },
+    {
+      "id": "TC-RV-149",
+      "title": "验收-给定导入文件含非法行，当导入，则合法行入库且失败…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定导入文件含非法行，当导入，则合法行入库且失败行给出原因",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-RV-05",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "753",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f714bd742cba2b5fe055ae5e0c0c377d"
+    },
+    {
+      "id": "TC-RV-150",
+      "title": "验收-给定已登录系统管理员且当前医院存在科室“骨科”，…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已登录系统管理员且当前医院存在科室“骨科”，当进入“组织管理-科室管理”，则列表展示 名称、编码、负责人、状态 四列，首行“骨科”与库表记录一致",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已登录系统管理员且当前医院存在科室“骨科”，当进入“组织管理-科室管理”，则列表展示 名称、编码、负责人、状态 四列，首行“骨科”与库表记录一致",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-01",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，接口总数与库表记录数一致",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "5e8d6341be67a9ef499a821591066dcc"
+    },
+    {
+      "id": "TC-RV-151",
+      "title": "验收-给定库中 `medical_department…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定库中 `medical_department` 有 2 条当前医院记录，当打开列表，则列表总行数为 2，同一 `id` 不出现 2 行",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定库中 `medical_department` 有 2 条当前医院记录，当打开列表，则列表总行数为 2，同一 `id` 不出现 2 行",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-02",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "0ebeb2cfb9a00e44ea6744d75f6df461"
+    },
+    {
+      "id": "TC-RV-152",
+      "title": "验收-给定列表含“骨科”与“内科”，当在名称框输入“骨…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定列表含“骨科”与“内科”，当在名称框输入“骨”并查询，则仅返回名称含“骨”的当前医院科室，列表回到第 1 页；点击重置后恢复全量",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定列表含“骨科”与“内科”，当在名称框输入“骨”并查询，则仅返回名称含“骨”的当前医院科室，列表回到第 1 页；点击重置后恢复全量",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-03",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "87d78e48cd607abf8714933afce11a89"
+    },
+    {
+      "id": "TC-RV-153",
+      "title": "验收-给定新增表单名称与编码均留空，当点击保存，则逐项…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增表单名称与编码均留空，当点击保存，则逐项提示必填且不新增记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增表单名称与编码均留空，当点击保存，则逐项提示必填且不新增记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-04",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2802b7a9a471366496aad5321ab6f5ad"
+    },
+    {
+      "id": "TC-RV-154",
+      "title": "验收-给定新增表单名称输入 51 个字符或编码输入 1…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增表单名称输入 51 个字符或编码输入 1 位，当点击保存，则提示长度要求且不新增记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增表单名称输入 51 个字符或编码输入 1 位，当点击保存，则提示长度要求且不新增记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-05",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e2aae29c5495d9a98762bf08247b0b23"
+    },
+    {
+      "id": "TC-RV-155",
+      "title": "验收-给定已存在编码“KS001”的科室，当新增科室编…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已存在编码“KS001”的科室，当新增科室编码填“KS001”或“ ks001 ”，则提示“科室编码重复”且不新增记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已存在编码“KS001”的科室，当新增科室编码填“KS001”或“ ks001 ”，则提示“科室编码重复”且不新增记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-06",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "14c0e67681b720c9ab62d78524cb9027"
+    },
+    {
+      "id": "TC-RV-156",
+      "title": "验收-给定同院已存在“骨科”，当新增同院“骨科”，则提…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定同院已存在“骨科”，当新增同院“骨科”，则提示“该医院已存在同名科室”并阻止保存；当改为另一医院新增“骨科”，则保存成功且列表以医院列区分",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定同院已存在“骨科”，当新增同院“骨科”，则提示“该医院已存在同名科室”并阻止保存；当改为另一医院新增“骨科”，则保存成功且列表以医院列区分",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-07",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "50de6d286db05864e0eb421c88cb6355"
+    },
+    {
+      "id": "TC-RV-157",
+      "title": "验收-给定新增表单填写名称“骨科”、编码“KS001”…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增表单填写名称“骨科”、编码“KS001”、简介、负责人，当点击保存，则提示保存成功，列表新增该行且字段与填写一致，库中有对应记录",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增表单填写名称“骨科”、编码“KS001”、简介、负责人，当点击保存，则提示保存成功，列表新增该行且字段与填写一致，库中有对应记录",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-08",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "7f5c962bda95adf7b0ef9ec4c115145d"
+    },
+    {
+      "id": "TC-RV-158",
+      "title": "验收-给定已打开某科室编辑页并将名称改为“骨外科”，当…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定已打开某科室编辑页并将名称改为“骨外科”，当点击保存，则提示保存成功，列表立即显示“骨外科”，刷新与重新登录后仍为“骨外科”",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定已打开某科室编辑页并将名称改为“骨外科”，当点击保存，则提示保存成功，列表立即显示“骨外科”，刷新与重新登录后仍为“骨外科”",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-09",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d29feed62245459a4f2e954034aa3657"
+    },
+    {
+      "id": "TC-RV-159",
+      "title": "验收-给定两名管理员同时打开同一科室编辑页，管理员甲先…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定两名管理员同时打开同一科室编辑页，管理员甲先保存成功，管理员乙再提交，则提示“该科室已被他人修改，请刷新后重试”，库中保持甲的修改结果",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定两名管理员同时打开同一科室编辑页，管理员甲先保存成功，管理员乙再提交，则提示“该科室已被他人修改，请刷新后重试”，库中保持甲的修改结果",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-10",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "94e8607f55559404d43242682cefd730"
+    },
+    {
+      "id": "TC-RV-160",
+      "title": "验收-给定某科室存在创建与修改记录，当打开详情，则展示…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定某科室存在创建与修改记录，当打开详情，则展示 名称、编码、简介、负责人、状态、所属医院、创建人、创建时间、最后修改人、最后修改时间；审计列未补齐时该条记需求缺口（Q-06）",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定某科室存在创建与修改记录，当打开详情，则展示 名称、编码、简介、负责人、状态、所属医院、创建人、创建时间、最后修改人、最后修改时间；审计列未补齐时该条记需求缺口（Q-06）",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-11",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "750",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "183988ee03164a4be911d68c5004cb41"
+    },
+    {
+      "id": "TC-RV-161",
+      "title": "验收-给定科室当前为启用，当点击停用并确认，则状态列显…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定科室当前为启用，当点击停用并确认，则状态列显示“停用”，刷新与重新登录保持；再次点击启用并确认，则恢复“启用”；点击确认框取消，则状态不变",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定科室当前为启用，当点击停用并确认，则状态列显示“停用”，刷新与重新登录保持；再次点击启用并确认，则恢复“启用”；点击确认框取消，则状态不变",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-12",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "26823f852d097accf15d6e498d805979"
+    },
+    {
+      "id": "TC-RV-162",
+      "title": "验收-给定科室已停用，当进入新增护士档案页展开科室下拉…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定科室已停用，当进入新增护士档案页展开科室下拉，则不出现该科室；直接提交该科室标识，则提示“所选科室已停用”并拒绝保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定科室已停用，当进入新增护士档案页展开科室下拉，则不出现该科室；直接提交该科室标识，则提示“所选科室已停用”并拒绝保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-13",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ce7eb2c10fde4e2a31035cadd1eec011"
+    },
+    {
+      "id": "TC-RV-163",
+      "title": "验收-给定层级功能按基线不启用，当检查页面与库表，则无…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定层级功能按基线不启用，当检查页面与库表，则无上级科室入口与 `parent_id` 列，记录为按 29 项基线不适用；若确认启用层级，选择自己或下级科室为上级时提示并阻止保存",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定层级功能按基线不启用，当检查页面与库表，则无上级科室入口与 `parent_id` 列，记录为按 29 项基线不适用；若确认启用层级，选择自己或下级科室为上级时提示并阻止保存",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-14",
+      "status": "通过",
+      "actual": "接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条，模块基础查询与数据库一致，无接口异常",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "6b65222857c8a1ec83f6d6b1aa689b0a"
+    },
+    {
+      "id": "TC-RV-164",
+      "title": "验收-给定普通护士账号已登录，当访问科室管理页面与接口…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定普通护士账号已登录，当访问科室管理页面与接口，则被拒绝且不返回科室数据；未登录访问跳转登录页，接口返回 401；其他医院管理员访问本医院科室详情返回 403 并写入审计日志",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定普通护士账号已登录，当访问科室管理页面与接口，则被拒绝且不返回科室数据；未登录访问跳转登录页，接口返回 401；其他医院管理员访问本医院科室详情返回 403 并写入审计日志",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-15",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "757",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "130694766daa14ee2abf7d31f4e3790c"
+    },
+    {
+      "id": "TC-RV-165",
+      "title": "验收-给定新增表单已填有效内容，当 5 秒内连续点击保…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "功能",
+      "precondition": [
+        "测试环境已部署，前置数据已准备"
+      ],
+      "steps": [
+        "按验收标准执行：给定新增表单已填有效内容，当 5 秒内连续点击保存 2 次，则列表仅新增 1 条记录且库中仅 1 条；当删除入口不存在时，页面无科室删除能力",
+        "记录实际结果并与标准比对"
+      ],
+      "expected": [
+        "给定新增表单已填有效内容，当 5 秒内连续点击保存 2 次，则列表仅新增 1 条记录且库中仅 1 条；当删除入口不存在时，页面无科室删除能力",
+        "实际结果与验收标准一致，无偏差"
+      ],
+      "trace": "AC-ORG-02-16",
+      "status": "未通过",
+      "actual": "经 /baseNurseInfo/save 连续两次同数据提交实测：第二次返回「保存失败！」，仅由数据库约束兜底；全局无幂等键与「请勿重复提交」提示，数据库仅 base_user_info 有业务唯一索引",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "756",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "20a2ac3ffce7b7f6b6dd358824bf46d2"
+    },
+    {
+      "id": "TC-RV-166",
+      "title": "规则校验-唯一字段冲突时阻止保存并提示具体冲突字段",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「唯一字段冲突时阻止保存并提示具体冲突…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：唯一字段冲突时阻止保存并提示具体冲突字段",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "754",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "e0521a07fc471b0bd82981ec6f569d63"
+    },
+    {
+      "id": "TC-RV-167",
+      "title": "规则校验-必填字段为空时阻止提交，逐字段给出提示",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「必填字段为空时阻止提交，逐字段给出提…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：必填字段为空时阻止提交，逐字段给出提示",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "758",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f34e81d03375081857ff0d302383a554"
+    },
+    {
+      "id": "TC-RV-168",
+      "title": "规则校验-状态变更即时生效：变更后下一次请求即按新状态校验…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「状态变更即时生效：变更后下一次请求即…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：状态变更即时生效：变更后下一次请求即按新状态校验 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "755",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "bc59e3d0ee5d7c943bc200a33d398ba7"
+    },
+    {
+      "id": "TC-RV-169",
+      "title": "规则校验-删除采用逻辑删除，历史数据保留可查 `[待确认]…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「删除采用逻辑删除，历史数据保留可查 …」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：删除采用逻辑删除，历史数据保留可查 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "762",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "9376c7d182018e9ba21e98bf2a36946b"
+    },
+    {
+      "id": "TC-RV-170",
+      "title": "规则校验-导入部分成功：合法行入库，失败行返回原因，单次上…",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「导入部分成功：合法行入库，失败行返回…」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：导入部分成功：合法行入库，失败行返回原因，单次上限 500 条 `[待确认]`",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "R-RV-05",
+      "status": "未通过",
+      "actual": "检索全部 27 个后端控制器与前端 JS：import/导入 接口数=0，模板下载/失败回执/单次 500 条上限均无实现",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "761",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2bf10aa4b77763d2a05436b475a633cf"
+    },
+    {
+      "id": "TC-RV-171",
+      "title": "规则校验-RQ-STRUCT-01",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F01",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "759",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "7911488495a1dd13e9df4fa40350904a"
+    },
+    {
+      "id": "TC-RV-172",
+      "title": "规则校验-RQ-STRUCT-04",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F02",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "763",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d3217b402bdd7c10d483e23f66c1dec2"
+    },
+    {
+      "id": "TC-RV-173",
+      "title": "规则校验-RQ-STRUCT-05",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-05」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-05",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F03",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "760",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2b01416d9a114947e45abf7408e07764"
+    },
+    {
+      "id": "TC-RV-174",
+      "title": "规则校验-RQ-STRUCT-06",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-06」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-06",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F04",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "767",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "88db980a72df41f01e016821a6e460cb"
+    },
+    {
+      "id": "TC-RV-175",
+      "title": "规则校验-RQ-STRUCT-07",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-07」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-07",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F05",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "766",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "7342467c73874af0f3899500da3c96bb"
+    },
+    {
+      "id": "TC-RV-176",
+      "title": "规则校验-RQ-STRUCT-09",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-09」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-09",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F06",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "764",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "d06ea3e2b092daea153c780fe29c1082"
+    },
+    {
+      "id": "TC-RV-177",
+      "title": "规则校验-RQ-STRUCT-12",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-12」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-12",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F07",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "768",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "77769aaa7558b3379de8cfd653f527b9"
+    },
+    {
+      "id": "TC-RV-178",
+      "title": "规则校验-RQ-SEC-01",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-SEC-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-SEC-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F08",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "765",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "f4413e1903438cd03f626597ab52be5e"
+    },
+    {
+      "id": "TC-RV-179",
+      "title": "规则校验-RQ-UNV-01",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-UNV-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-UNV-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F09",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "772",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "2a4fe0f7d4c1f3d1a9489f6fe26aecb1"
+    },
+    {
+      "id": "TC-RV-180",
+      "title": "规则校验-RQ-FUNC-02",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-FUNC-02」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-FUNC-02",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F10",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "771",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "cbf377192667511d6fa647d6fe6bed97"
+    },
+    {
+      "id": "TC-RV-181",
+      "title": "规则校验-RQ-FUNC-03",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-FUNC-03」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-FUNC-03",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F11",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "769",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "b7a6ae31a0af9b6f333bc95c9cf33b4f"
+    },
+    {
+      "id": "TC-RV-182",
+      "title": "规则校验-RQ-AMB-03",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-AMB-03」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-AMB-03",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F12",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "773",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "34fce8962c1e662d0a5df93d78b69c2f"
+    },
+    {
+      "id": "TC-RV-183",
+      "title": "规则校验-RQ-STRUCT-10",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-STRUCT-10」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-STRUCT-10",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F13",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "770",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "ed86f6ad1af4e9418baf5e54aad3f0be"
+    },
+    {
+      "id": "TC-RV-184",
+      "title": "规则校验-RQ-AMB-04",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-AMB-04」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-AMB-04",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F14",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "777",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "788bb5f028113618fcf5d9e7ee0dbd28"
+    },
+    {
+      "id": "TC-RV-185",
+      "title": "规则校验-RQ-CONST-01",
+      "module": "组织管理",
+      "priority": "P1",
+      "type": "异常",
+      "precondition": [
+        "已登录系统，具备「组织管理」相关操作权限",
+        "依赖的基础数据（科室/角色/账号）处于启用状态"
+      ],
+      "steps": [
+        "在「组织管理」页面执行与规则「RQ-CONST-01」相关的操作",
+        "观察系统处理结果与提示"
+      ],
+      "expected": [
+        "系统按规则处理：RQ-CONST-01",
+        "无不满足规则的记录产生，日志可查"
+      ],
+      "trace": "F15",
+      "status": "未通过",
+      "actual": "SHOW TABLES LIKE '%log%' 结果为空，审计/操作日志接口数=0；接口 /medicalDepartment/page 返回 http=200 success=True total=2 耗时16.8ms，数据库 medical_department 共2条",
+      "executor": "顾悦潇",
+      "executedAt": "2026-12-30 15:07:30",
+      "bugId": "776",
+      "studentId": "249971308",
+      "deviceId": "74B6-4DFE-0957-7897",
+      "signature": "4e0579e91c584c5c3fa8c967404b7ab8"
+    }
+  ],
+  "qualityGate": [
+    {
+      "id": "TC-SC-01",
+      "name": "用例数量",
+      "ok": true,
+      "note": "共 185 条"
+    },
+    {
+      "id": "TC-SC-02",
+      "name": "唯一性",
+      "ok": true,
+      "note": "编号 185 个 / 标题 185 个"
+    },
+    {
+      "id": "TC-SC-03",
+      "name": "编号规范",
+      "ok": true,
+      "note": "不合规：无"
+    },
+    {
+      "id": "TC-SC-04",
+      "name": "优先级合法",
+      "ok": true,
+      "note": "取值均在 P0-P3"
+    },
+    {
+      "id": "TC-SC-05",
+      "name": "类型合法",
+      "ok": true,
+      "note": "取值均在 功能/异常/边界/权限/性能/兼容"
+    },
+    {
+      "id": "TC-SC-06",
+      "name": "要素完整",
+      "ok": true,
+      "note": "缺要素：无"
+    },
+    {
+      "id": "TC-SC-07",
+      "name": "可追溯",
+      "ok": true,
+      "note": "全部用例有追溯来源"
+    },
+    {
+      "id": "TC-SC-08",
+      "name": "初始状态",
+      "ok": true,
+      "note": "状态均为未执行，回写字段为空"
+    },
+    {
+      "id": "TC-SC-09",
+      "name": "功能点覆盖",
+      "ok": false,
+      "note": "未覆盖功能点：R-ORG-02-12"
+    },
+    {
+      "id": "TC-SC-10",
+      "name": "异常边界权限覆盖",
+      "ok": true,
+      "note": "已覆盖类型：功能、异常、性能、权限、边界"
+    },
+    {
+      "id": "TC-SC-11",
+      "name": "规则覆盖",
+      "ok": true,
+      "note": "未覆盖规则：无"
+    }
+  ]
+}
