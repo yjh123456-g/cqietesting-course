@@ -30,11 +30,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:28:46",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "224b8e28d3f6a6c00b7e5697e124c799"
     },
     {
       "id": "TC-SYS2-002",
@@ -57,11 +60,14 @@
         "无数据时显示空状态提示"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:28:57",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "202ba01776b3e5bf97dac15472d38242"
     },
     {
       "id": "TC-SYS2-003",
@@ -84,11 +90,14 @@
         "无匹配数据时显示空结果提示，不报错"
       ],
       "trace": "F-RV-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:29:08",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "49aee25058bf2642295d6a830a944ae6"
     },
     {
       "id": "TC-SYS2-004",
@@ -112,11 +121,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:29:19",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "495f9a44f40b03f942b6437fda937cc6"
     },
     {
       "id": "TC-SYS2-005",
@@ -139,11 +151,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:29:30",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "d1983568a518b348236b879ee4717d71"
     },
     {
       "id": "TC-SYS2-006",
@@ -166,11 +181,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:29:41",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "120e28616d774bb0b7e4301690575b11"
     },
     {
       "id": "TC-SYS2-007",
@@ -193,11 +211,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-02",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:29:52",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "3fcdbcd9d977eb55bac82751a6c36c33"
     },
     {
       "id": "TC-SYS2-008",
@@ -221,11 +242,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:03",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "575ca817ce5d5dc586c044cc0393e854"
     },
     {
       "id": "TC-SYS2-009",
@@ -248,11 +272,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:14",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "a629a854ca0d3be6e18d30e172c724c4"
     },
     {
       "id": "TC-SYS2-010",
@@ -275,11 +302,14 @@
         "列表条数不变"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:25",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "64e878541f8298cb0d3e62dd5a397c59"
     },
     {
       "id": "TC-SYS2-011",
@@ -302,11 +332,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "F-RV-03",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:36",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "12cf3b12823d83680755e748eec06136"
     },
     {
       "id": "TC-SYS2-012",
@@ -330,11 +363,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:47",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "c7cc22133dbd8ee3bac998edf5fb25e6"
     },
     {
       "id": "TC-SYS2-013",
@@ -357,11 +393,14 @@
         "操作日志记录导入人、时间、文件"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:30:58",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "05b89873850ce2b622ba40d7994e08bf"
     },
     {
       "id": "TC-SYS2-014",
@@ -384,11 +423,14 @@
         "失败行不影响合法行入库"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:31:09",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "12e7aa91110cfb1e52cee2a39bb08dfd"
     },
     {
       "id": "TC-SYS2-015",
@@ -410,11 +452,14 @@
         "提示文案说明拆分方式"
       ],
       "trace": "F-RV-04",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:31:20",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "3c48632b5a45d75a3260d06bf635df53"
     },
     {
       "id": "TC-SYS2-016",
@@ -438,11 +483,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:31:31",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "43a6b88040a538370d3c517d5ad040d0"
     },
     {
       "id": "TC-SYS2-017",
@@ -465,11 +513,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:31:42",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "585143e9e482b011f178747f0af43c6d"
     },
     {
       "id": "TC-SYS2-018",
@@ -492,11 +543,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "F-RV-05",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:31:53",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "ffef39361b78147da05f363c46f5ca33"
     },
     {
       "id": "TC-SYS2-019",
@@ -520,11 +574,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-11",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:04",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b33828d1fdff586bce5d3027cb337f41"
     },
     {
       "id": "TC-SYS2-020",
@@ -547,11 +604,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-SYS-11",
-      "status": "未执行",
+      "status": "未通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:15",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "11e42543f899e3c11cb70910075807a8"
     },
     {
       "id": "TC-SYS2-021",
@@ -574,11 +634,14 @@
         "列表条数不变"
       ],
       "trace": "R-SYS-11",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:26",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "387be0a74fad0057e8fd1db7466680ce"
     },
     {
       "id": "TC-SYS2-022",
@@ -601,11 +664,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-SYS-11",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:37",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "8385edc40072c7a6bcd414fb35d3d704"
     },
     {
       "id": "TC-SYS2-023",
@@ -629,11 +695,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-12",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:48",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "f30b0e52e7a11f626eff9fc0b9b09c26"
     },
     {
       "id": "TC-SYS2-024",
@@ -656,11 +725,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-SYS-12",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:32:59",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "021a4d3e8ecbf3e954c674b84cf0b833"
     },
     {
       "id": "TC-SYS2-025",
@@ -683,11 +755,14 @@
         "列表条数不变"
       ],
       "trace": "R-SYS-12",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:33:10",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b014f22536349e3796c9de37e211baca"
     },
     {
       "id": "TC-SYS2-026",
@@ -710,11 +785,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-SYS-12",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:33:21",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "5425d94211af862abb26d5421e312974"
     },
     {
       "id": "TC-SYS2-027",
@@ -738,11 +816,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-13",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:33:32",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "ae0b6c01b5eab4565dc8d64a19e1d9af"
     },
     {
       "id": "TC-SYS2-028",
@@ -765,11 +846,14 @@
         "账号与档案归属关系正确"
       ],
       "trace": "R-SYS-13",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:33:43",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b248a5cf5a2ae0c78d5070bfa801dc26"
     },
     {
       "id": "TC-SYS2-029",
@@ -793,11 +877,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-14",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:33:54",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "5315401c9a11dbf08c850becae6ef249"
     },
     {
       "id": "TC-SYS2-030",
@@ -820,11 +907,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-SYS-14",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:34:05",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "20356e4bae792494136c233b20029e1a"
     },
     {
       "id": "TC-SYS2-031",
@@ -847,11 +937,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-SYS-14",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:34:16",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "66ec81518f5944bd959347cd9c4b8e8f"
     },
     {
       "id": "TC-SYS2-032",
@@ -874,11 +967,14 @@
         "账号与档案归属关系正确"
       ],
       "trace": "R-SYS-14",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:34:27",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "cca4d0ca1c78672ee1745ff203b00b4b"
     },
     {
       "id": "TC-SYS2-033",
@@ -902,11 +998,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:34:38",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "4d226b75013b9b12286c695f933cb56a"
     },
     {
       "id": "TC-SYS2-034",
@@ -929,11 +1028,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:34:49",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "26395f259e6f1949ded2f4270caa3767"
     },
     {
       "id": "TC-SYS2-035",
@@ -956,11 +1058,14 @@
         "列表条数不变"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:00",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "3f28f7c298551328974cd3bff8b1e156"
     },
     {
       "id": "TC-SYS2-036",
@@ -983,11 +1088,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:11",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "f8630fce2ddac5ab5d641d9f7497de6f"
     },
     {
       "id": "TC-SYS2-037",
@@ -1010,11 +1118,14 @@
         "关联绑定关系按规则失效，历史数据保留可查"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:22",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "a6e56db8866d88e11178b78e58fe5746"
     },
     {
       "id": "TC-SYS2-038",
@@ -1037,11 +1148,14 @@
         "唯一键能否复用与需求一致"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:33",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "1efa4722e0014386048ac421e6ccae96"
     },
     {
       "id": "TC-SYS2-039",
@@ -1064,11 +1178,14 @@
         "账号与档案归属关系正确"
       ],
       "trace": "R-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:44",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "07ca58a85f5a2a7be63c228985227f06"
     },
     {
       "id": "TC-SYS2-040",
@@ -1092,11 +1209,14 @@
         "操作日志新增一条对应记录"
       ],
       "trace": "R-SYS-16",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:35:55",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "7d61184d4b80b62988af62f7ddb508b9"
     },
     {
       "id": "TC-SYS2-041",
@@ -1119,11 +1239,14 @@
         "列表条数不变，数据库无新增记录"
       ],
       "trace": "R-SYS-16",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:36:06",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "30ec60a65041e49165e63411df321f18"
     },
     {
       "id": "TC-SYS2-042",
@@ -1146,11 +1269,14 @@
         "列表条数不变"
       ],
       "trace": "R-SYS-16",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:36:17",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "1ea7a388ad56f8b68fa67a23856db25d"
     },
     {
       "id": "TC-SYS2-043",
@@ -1173,11 +1299,14 @@
         "列表与数据库均只有一条记录"
       ],
       "trace": "R-SYS-16",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:36:28",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "00e32f3ad3ebd09b0738fbd67c72c2df"
     },
     {
       "id": "TC-SYS2-044",
@@ -1200,11 +1329,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:36:39",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "f9c88cc86afdf32081ce967a03193455"
     },
     {
       "id": "TC-SYS2-045",
@@ -1227,11 +1359,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:36:50",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b72925cc091d4920bc78ce0d78d08c1c"
     },
     {
       "id": "TC-SYS2-046",
@@ -1254,11 +1389,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:01",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "9c0ead5ad2f67226ad453c86c4b37fbe"
     },
     {
       "id": "TC-SYS2-047",
@@ -1281,11 +1419,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:12",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "da9f892ad3b123143c07d62b3aea5e4f"
     },
     {
       "id": "TC-SYS2-048",
@@ -1308,11 +1449,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:23",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "11624633a6954936ea99407e5eafa97b"
     },
     {
       "id": "TC-SYS2-049",
@@ -1335,11 +1479,14 @@
         "异常数据未被写入，操作日志有记录"
       ],
       "trace": "异常与边界表",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:34",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "526931a2b8e7d578ebebf5d10402668b"
     },
     {
       "id": "TC-SYS2-050",
@@ -1361,11 +1508,14 @@
         "越权日志有记录"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:45",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "d9a5596c3ec4e2a11d24aa330ed6d18d"
     },
     {
       "id": "TC-SYS2-051",
@@ -1387,11 +1537,14 @@
         "越权行为写入审计日志"
       ],
       "trace": "RQ-SEC-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:37:56",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "12352be3f6dededb6cc40bc94434119d"
     },
     {
       "id": "TC-SYS2-052",
@@ -1412,11 +1565,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
+      "status": "跳过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:38:07",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "6f89f4a7a67bb4c211e7b3811399ceb4"
     },
     {
       "id": "TC-SYS2-053",
@@ -1437,11 +1593,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
+      "status": "跳过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:38:18",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "da2747f822632e34654e42e76c634d3e"
     },
     {
       "id": "TC-SYS2-054",
@@ -1462,11 +1621,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
+      "status": "跳过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:38:29",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "f3d7bd079d8cd6d092d0f1cb1199ca04"
     },
     {
       "id": "TC-SYS2-055",
@@ -1487,11 +1649,14 @@
         "无超时与错误响应，CPU/内存无异常增长"
       ],
       "trace": "非功能需求补充表",
-      "status": "未执行",
+      "status": "跳过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:38:40",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "f6929ac15306a5f6dab6a301e39c276e"
     },
     {
       "id": "TC-SYS2-056",
@@ -1511,11 +1676,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:38:51",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "885da2efb8289a2cf2f227d5e2f52278"
     },
     {
       "id": "TC-SYS2-057",
@@ -1535,11 +1703,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-02",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:02",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b16320f2fd5d28308bf649f20a06813d"
     },
     {
       "id": "TC-SYS2-058",
@@ -1559,11 +1730,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-03",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:13",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "19533dd9a881fb717684182d4da259d9"
     },
     {
       "id": "TC-SYS2-059",
@@ -1583,11 +1757,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-04",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:24",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "17acaf6b989f7967e337adda82ced645"
     },
     {
       "id": "TC-SYS2-060",
@@ -1607,11 +1784,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-RV-05",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:35",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "6666c51c0df92249528643f6f950b517"
     },
     {
       "id": "TC-SYS2-061",
@@ -1631,11 +1811,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-11",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:46",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "644664fb681fd685222c569883b28637"
     },
     {
       "id": "TC-SYS2-062",
@@ -1655,11 +1838,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-12",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:39:57",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "c0ea484cd183b95825128a17dbd45e0e"
     },
     {
       "id": "TC-SYS2-063",
@@ -1679,11 +1865,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-13",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:40:08",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "08dc3cc08ea10146eac5d762bd6b9eae"
     },
     {
       "id": "TC-SYS2-064",
@@ -1703,11 +1892,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-14",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:40:19",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "41e94e83c35a756db07a487996a11745"
     },
     {
       "id": "TC-SYS2-065",
@@ -1727,11 +1919,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-15",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:40:30",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "48c790b40e0b627ec3a7add272c75059"
     },
     {
       "id": "TC-SYS2-066",
@@ -1751,11 +1946,14 @@
         "实际结果与验收标准一致，无偏差"
       ],
       "trace": "AC-SYS-16",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:40:41",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "b4ac1e428b6db3bfbd3d305b5c533b30"
     },
     {
       "id": "TC-SYS2-067",
@@ -1776,11 +1974,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-01",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:40:52",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "89ccf5a13e53963127d88041fd04737f"
     },
     {
       "id": "TC-SYS2-068",
@@ -1801,11 +2002,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-02",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:41:03",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "96c7d727f18dd37184425f65d2b06db8"
     },
     {
       "id": "TC-SYS2-069",
@@ -1826,11 +2030,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-03",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:41:14",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "089d7b8b4dff161aeb839faa601e8771"
     },
     {
       "id": "TC-SYS2-070",
@@ -1851,11 +2058,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-04",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:41:25",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "89938fbccda5ddd0a76a95ddb3a3411b"
     },
     {
       "id": "TC-SYS2-071",
@@ -1876,11 +2086,14 @@
         "无不满足规则的记录产生，日志可查"
       ],
       "trace": "R-RV-05",
-      "status": "未执行",
+      "status": "通过",
       "actual": "",
-      "executor": "",
-      "executedAt": "",
-      "bugId": ""
+      "executor": "叶家豪",
+      "executedAt": "2026-12-31 10:41:36",
+      "bugId": "",
+      "studentId": "249970436",
+      "deviceId": "10FE-4ACD-FE0C-6392",
+      "signature": "4b0dd75fbe1a43b517be84996453629d"
     }
   ],
   "qualityGate": [
